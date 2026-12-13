@@ -559,7 +559,7 @@ impl App {
         let js = format!(r#"(()=>{{const t={};const el=document.querySelector('div.ProseMirror[contenteditable="true"],#prompt-textarea,textarea,[contenteditable="true"]');if(!el)return;el.focus();if(el.tagName==='TEXTAREA'){{el.value=(el.value?el.value+'\n\n':'')+t;el.dispatchEvent(new Event('input',{{bubbles:true}}))}}else document.execCommand('insertText',false,t)}})()"#, json!(text));
         if let Some(p) = &self.panel { let _ = p.evaluate_script(&js); let _ = p.focus(); }
         let name = match self.s.ai.provider.as_str() { "chatgpt" => "ChatGPT", "codex" => "Codex", "custom" => "the panel", _ => "Claude" };
-        self.toast(&format!("Page added to {name}. Type your question and press send."));
+        self.toast(&format!("Added to {name}. Press send in the chat when you’re ready."));
     }
 
     fn find(&self, q: &str, back: bool, fresh: bool) {
@@ -756,6 +756,7 @@ impl App {
         match c {
             "nav" => if let Some(q) = v["q"].as_str() { self.active = id; self.navigate(q) },
             "panel" => self.open_panel(true),
+            "ask" => if let Some(t) = v["text"].as_str() { let t: String = t.trim().chars().take(4000).collect(); if !t.is_empty() { self.send_to_panel(t) } },
             "favorites" => if let Ok(list) = serde_json::from_value::<Vec<Fav>>(v["list"].clone()) { let mut s = self.s.clone(); s.favorites = list; self.set_settings(s); },
             "notes" => if let Some(t) = v["text"].as_str() { let mut s = self.s.clone(); s.notes = t.into(); self.set_settings(s); },
             "todos" => if let Ok(list) = serde_json::from_value::<Vec<settings::Todo>>(v["list"].clone()) { let mut s = self.s.clone(); s.todos = list; self.set_settings(s); },

@@ -10,12 +10,12 @@ main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:3
 .now{text-align:center}
 .now b{display:block;font:700 3.6rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .now span{display:block;margin-top:8px;color:var(--mute);font-size:1.02rem}
-form{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid) var(--ease)}
-form:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
-form svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linecap:round;flex:none}
-form input{flex:1;min-width:0;height:100%;background:none;border:0;font-size:1.06rem;color:var(--ink)}
-form input::placeholder{color:var(--faint)}
-form .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
+#f{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid) var(--ease)}
+#f:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
+#f svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linecap:round;flex:none}
+#f input{flex:1;min-width:0;height:100%;background:none;border:0;font-size:1.06rem;color:var(--ink)}
+#f input::placeholder{color:var(--faint)}
+#f .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
 /* favorites: fixed-width items, centered as a group */
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px}
 .fav{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0 6px;border-radius:var(--r2);color:var(--ink);text-decoration:none;transition:background var(--fast)}
@@ -37,11 +37,31 @@ a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filte
 .w .end{margin-top:auto}
 .w .end b{display:block;font:600 1.14rem/1.2 var(--disp);letter-spacing:-.015em}
 .w .end small{display:block;font-size:.8rem;opacity:.75;margin-top:3px}
+.w .top b.h{font-size:var(--t-3)}
+.w .pill{height:22px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;font-size:var(--t-cap);font-weight:700;background:rgba(255,255,255,.22)}
+.w .top .hd{display:flex;align-items:center;gap:8px}
+/* Protection: what is on, one line each */
+.plist{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
+.plist li{display:flex;align-items:center;gap:9px;font-size:var(--t-call)}
+.plist li i{width:18px;height:18px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
+.plist li i svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.plist li.off{opacity:.6}
+.plist li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plist li em{white-space:nowrap;font-style:normal;font-weight:600;opacity:.85;font-size:var(--t-foot)}
+/* Ask: a prompt box and a few starters */
+.askf{margin-top:auto;display:flex;align-items:center;gap:8px;height:38px;padding:0 4px 0 12px;border-radius:var(--r2);background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.askf:focus-within{background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.askf input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font-size:var(--t-call)}
+.askf input::placeholder{color:rgba(255,255,255,.7)}
+.askf button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--purple-i);flex:none}
+.askf button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.starts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.starts button{height:26px;padding:0 10px;border-radius:999px;font-size:var(--t-foot);font-weight:500;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.starts button:hover{background:rgba(255,255,255,.26)}
 .cal table{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;font-size:.72rem;text-align:center;font-variant-numeric:tabular-nums}
 .cal th{color:var(--faint);font-weight:600;height:18px}
 .cal td{height:20px;font-weight:500}.cal td.o{color:var(--faint)}
 .cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700}
-.cal .top b{color:var(--pink);text-transform:uppercase;font-size:var(--t-foot);letter-spacing:.04em}
+.cal .top b{color:var(--pink);font-size:var(--t-3)}
 .w.wide{grid-column:span 2}
 /* Notes: a sticky note — warm paper, an amber title, nothing else in the way */
 .notes{--paper:#fffbea;background:var(--paper);color:#3d3416;box-shadow:0 0 0 1px #f0e3a8;padding:0;overflow:hidden}
@@ -90,7 +110,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NAMES={duckduckgo:'DuckDuckGo',ddglite:'DuckDuckGo Lite',startpage:'Startpage',brave:'Brave Search',google:'Google',bing:'Bing',custom:'Custom search'};
 let S,INFO={};
 // signal colors (red, yellow, green, blue) are left out so favorites never look like a warning or a reminder
-const COLORS=['indigo','purple','orange','teal','brown','gray'];
+const COLORS=['indigo','purple','orange','teal','brown'];
 const tint=n=>COLORS[[...n].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%COLORS.length];
 const LEVEL=['Off','Standard','Aggressive'],COOK=['Banners shown','Banners hidden','Banners rejected'],PROVN={claude:'Claude',chatgpt:'ChatGPT',codex:'Codex',custom:'your assistant'};
 function calHtml(d){
@@ -117,8 +137,12 @@ function paintWidgets(){
   $('#wg').innerHTML=`<div class="w wide notes"><div class="top"><b>Notes</b><small id="nts"></small></div><textarea id="nt" placeholder="Write anything. It's saved as you type." maxlength="20000" spellcheck="true" aria-label="Notes">${esc(S.notes)}</textarea></div>
    <div class="w todo"><div class="top"><b>To-do</b><small id="tdn"></small></div><ul id="tdl"></ul><input id="tdi" placeholder="Add a to-do" maxlength="200" aria-label="Add a to-do"></div>
    <div class="w cal" id="cal">${calHtml(new Date())}</div>
-   <a class="w prot" href="settings.html#privacy"><span class="top"><svg class="ic"><use href="#hand"/></svg><small>${p.level?'On':'Off'}</small></span><span class="end"><b>${LEVEL[p.level]||''} protection</b><small>${(INFO.domains||0).toLocaleString()} domains · ${COOK[p.cookies]||''}</small></span></a>
-   <button class="w ai" id="aiw"><span class="top"><svg class="ic"><use href="#spark"/></svg><small>Ctrl ⇧ A</small></span><span class="end"><b>Ask ${esc(PROVN[S.ai.provider]||'AI')}</b><small>Opens beside this page</small></span></button>`;
+   <a class="w prot" href="settings.html#privacy" title="Open privacy settings"><span class="top"><span class="hd"><svg class="ic"><use href="#hand"/></svg><b class="h">Protection</b></span><span class="pill">${LEVEL[p.level]||''}</span></span>
+    <ul class="plist">${[[p.level>0,'Ads & trackers',p.level?(INFO.domains||0).toLocaleString():'Off'],[p.cookies>0,'Cookie banners',['Shown','Hidden','Rejected'][p.cookies]||''],[p.gpc,'Tracking opt-out',p.gpc?'Sent':'Off'],[p.https_first,'HTTPS first',p.https_first?'On':'Off']]
+      .map(([on,n,v])=>`<li class="${on?'':'off'}"><i>${on?'<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>':''}</i><span>${n}</span><em>${esc(v)}</em></li>`).join('')}</ul></a>
+   <div class="w ai"><span class="top"><span class="hd"><svg class="ic"><use href="#spark"/></svg><b class="h">Ask ${esc(PROVN[S.ai.provider]||'AI')}</b></span><span class="pill" title="Opens the AI panel">Ctrl ⇧ A</span></span>
+    <div class="starts">${['Plan my day','Explain a topic','Write an email'].map(t=>`<button data-start="${t}">${t}</button>`).join('')}</div>
+    <form class="askf" id="askf" autocomplete="off"><input id="aski" placeholder="Ask anything…" maxlength="4000" aria-label="Ask ${esc(PROVN[S.ai.provider]||'AI')}"><button aria-label="Send to the AI panel"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button></form></div>`;
   paintTodos();
 }
 let ntT=0;
@@ -127,7 +151,8 @@ document.addEventListener('keydown',e=>{if(e.target.id!=='tdi'||e.key!=='Enter')
 document.addEventListener('click',e=>{const c=e.target.closest('[data-ck],[data-del]');if(!c)return;const d=c.dataset;
   if(d.ck){S.todos[+d.ck].done=!S.todos[+d.ck].done}else{S.todos.splice(+d.del,1)}paintTodos();send({c:'todos',list:S.todos})});
 tickNow();setInterval(tickNow,1000);
-document.addEventListener('click',e=>{if(e.target.closest('#aiw'))send({c:'panel'})});
+document.addEventListener('click',e=>{const st=e.target.closest('[data-start]');if(st){const i=$('#aski');i.value=st.dataset.start+': ';i.focus()}else if(e.target.closest('.ai .pill'))send({c:'panel'})});
+document.addEventListener('submit',e=>{if(e.target.id!=='askf')return;e.preventDefault();const v=$('#aski').value.trim();if(!v)return;send({c:'ask',text:v});$('#aski').value=''});
 function host(u){try{return new URL(/^[a-z]+:\/\//i.test(u)?u:'https://'+u).hostname}catch{return ''}}
 function paint(){
   $('#eng').textContent=NAMES[S.search.engine]||'';
