@@ -198,6 +198,7 @@ fn asset(path: &str) -> Option<(&'static [u8], &'static str)> {
         "chrome.html" => (include_bytes!("../ui/chrome.html"), "text/html"),
         "newtab.html" => (include_bytes!("../ui/newtab.html"), "text/html"),
         "settings.html" => (include_bytes!("../ui/settings.html"), "text/html"),
+        "shield.webp" => (include_bytes!("../ui/shield.webp"), "image/webp"),
         "theme.css" => (include_bytes!("../ui/theme.css"), "text/css"),
         "theme.js" => (include_bytes!("../ui/theme.js"), "text/javascript"),
         "fonts/inter-latin-400-normal.woff2" => (include_bytes!("../ui/fonts/inter-latin-400-normal.woff2"), "font/woff2"),
