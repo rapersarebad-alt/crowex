@@ -1,0 +1,11 @@
+Crowex bundles third-party data:
+
+- StevenBlack/hosts (unified hosts), MIT License, https://github.com/StevenBlack/hosts
+- EasyList and EasyPrivacy, by The EasyList authors, CC BY-SA 3.0,
+  https://easylist.to — used for the domain list (assets/domains.txt.gz)
+  and the generic element-hiding selectors (assets/cosmetic.txt.gz).
+- Inter and Inter Tight (Rasmus Andersson), IBM Plex Mono (IBM), Cormorant
+  (Christian Thalmann), all SIL Open Font License 1.1.
+
+Crowex is not affiliated with DuckDuckGo, Anthropic or OpenAI. DuckDuckGo is
+the default search engine; the AI panel loads each service's own website.

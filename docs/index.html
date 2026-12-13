@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crowex — a calm, private browser</title>
+<meta name="description" content="Crowex is a private browser for Windows and Linux with a built-in ad, tracker and cookie-banner blocker and an AI side panel.">
+<link rel="icon" href="img/icon.png">
+<style>
+@font-face{font-family:I;font-weight:400;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:I;font-weight:500;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:T;font-weight:600;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:M;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+:root{--bg:#0a0a0b;--ink:#e9e6df;--mute:color-mix(in oklab,var(--ink) 58%,var(--bg));--faint:color-mix(in oklab,var(--ink) 36%,var(--bg));
+--s1:color-mix(in oklab,var(--ink) 4%,var(--bg));--s2:color-mix(in oklab,var(--ink) 7%,var(--bg));--line:color-mix(in oklab,var(--ink) 10%,transparent);
+--hi:rgba(255,255,255,.09);--sheen:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%,rgba(255,255,255,.025));--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(90% 60% at 50% 0%,#17171a,var(--bg) 70%) no-repeat,var(--bg);color:var(--ink);font:400 16px/1.6 I,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 24px}
+header{display:flex;align-items:center;justify-content:space-between;height:72px}
+.brand{display:flex;align-items:center;gap:10px;font:600 17px T;text-decoration:none}.brand img{width:28px;height:28px;border-radius:8px}
+nav a{color:var(--mute);text-decoration:none;margin-left:24px;font-size:14px;transition:color .2s}nav a:hover{color:var(--ink)}
+.hero{text-align:center;padding:72px 0 40px}
+.mark{width:88px;height:88px;border-radius:24px;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(233,230,223,.08)}
+h1{font:600 clamp(40px,7vw,72px)/1.04 T;letter-spacing:-.035em;margin:28px 0 16px}
+.lead{max-width:620px;margin:0 auto;color:var(--mute);font-size:18px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;
+background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line),0 8px 30px rgba(233,230,223,.07)}
+.btn.p{background:var(--ink);color:var(--bg);box-shadow:0 8px 30px rgba(233,230,223,.16)}
+.note{color:var(--faint);font-size:13px}
+.shot{margin:48px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),inset 0 1px 0 var(--hi),0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(233,230,223,.05)}
+.shot img{display:block;width:100%;height:auto}
+section{padding:96px 0 0}
+h2{font:600 clamp(28px,4vw,40px)/1.1 T;letter-spacing:-.025em;margin:0 0 12px;text-align:center}
+.sub{color:var(--mute);text-align:center;max-width:560px;margin:0 auto 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{padding:24px;border-radius:18px;background:var(--sheen),var(--s1);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+.card b{display:block;font:600 17px T;margin-bottom:6px}.card p{margin:0;color:var(--mute);font-size:15px}
+.num{font:500 13px M;color:var(--faint);margin-bottom:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.two .shot{margin:0}
+table{width:100%;border-collapse:collapse;font-size:15px}td{padding:14px 18px;border-top:1px solid var(--line)}tr:first-child td{border-top:0}
+td:last-child{text-align:right}td a{text-decoration:none;font-weight:500}td code{font:500 13px M;color:var(--mute)}
+footer{margin:110px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="w">
+<header><a class="brand" href="#"><img src="img/icon.png" alt="">Crowex</a>
+<nav><a href="#features">Features</a><a href="#download">Download</a><a href="https://github.com/oi3h/crowex">GitHub</a></nav></header>
+
+<div class="hero">
+<img class="mark" src="img/icon.png" alt="Crowex icon">
+<h1>The quiet way<br>to browse.</h1>
+<p class="lead">Crowex blocks ads, trackers and cookie banners before they load, searches with DuckDuckGo, and keeps Claude, ChatGPT or Codex one shortcut away.</p>
+<div class="cta">
+<a class="btn p" href="https://github.com/oi3h/crowex/releases/latest/download/Crowex-Setup.exe">Download for Windows</a>
+<a class="btn" href="#download">Linux</a>
+</div>
+<p class="note">Free and open source · Windows 10/11 and Linux · x64</p>
+<div class="shot"><img src="img/newtab.webp" width="1320" height="860" alt="Crowex new tab page with sidebar and favorites"></div>
+</div>
+
+<section id="features">
+<h2>Nothing in the way</h2>
+<p class="sub">A browser that gets out of your way and keeps everything else out too.</p>
+<div class="grid">
+<div class="card"><div class="num">135,815</div><b>Ad and tracker domains blocked</b><p>StevenBlack, EasyList and EasyPrivacy, checked on every request. Element-hiding rules clean up what's left.</p></div>
+<div class="card"><div class="num">Reject all</div><b>Cookie banners handled</b><p>Crowex clicks “reject” for you, or just hides the banner. Global Privacy Control is on by default.</p></div>
+<div class="card"><div class="num">Ctrl Shift A</div><b>AI side panel</b><p>Claude, ChatGPT or Codex next to any page. <em>Send page</em> puts the title, link and your selection into the prompt.</p></div>
+<div class="card"><div class="num">DuckDuckGo</div><b>Private search</b><p>Ad-free DuckDuckGo results by default. Startpage, Brave, Google, Bing or your own engine are one click away.</p></div>
+<div class="card"><div class="num">60 fps</div><b>Smooth by design</b><p>Sidebar, panel and frames glide on the same easing curve. Turn motion down or off whenever you like.</p></div>
+<div class="card"><div class="num">Rust</div><b>Light and native</b><p>A small Rust app on your system's own engine — WebView2 on Windows, WebKitGTK on Linux.</p></div>
+</div>
+</section>
+
+<section>
+<h2>Make it yours</h2>
+<p class="sub">Seven themes to start, then every color, shine, glow, corner, font, size and spacing is yours to tune.</p>
+<div class="two">
+<div class="shot"><img src="img/settings.webp" width="1320" height="860" alt="Crowex appearance settings"></div>
+<div class="shot"><img src="img/install.webp" width="960" height="680" alt="Crowex installer"></div>
+</div>
+</section>
+
+<section id="download">
+<h2>Download</h2>
+<p class="sub">Installs for you only — no admin rights needed.</p>
+<div class="card" style="padding:6px 0">
+<table>
+<tr><td>Windows 10/11 <code>installer</code></td><td><a href="https://github.com/oi3h/crowex/releases/latest/download/Crowex-Setup.exe">Crowex-Setup.exe</a></td></tr>
+<tr><td>Windows <code>portable zip</code></td><td><a href="https://github.com/oi3h/crowex/releases/latest/download/Crowex-windows-x64.zip">Crowex-windows-x64.zip</a></td></tr>
+<tr><td>Debian / Ubuntu <code>.deb</code></td><td><a href="https://github.com/oi3h/crowex/releases/latest/download/crowex_amd64.deb">crowex_amd64.deb</a></td></tr>
+<tr><td>Other Linux <code>needs WebKitGTK 4.1</code></td><td><a href="https://github.com/oi3h/crowex/releases/latest/download/Crowex-linux-x64.tar.gz">Crowex-linux-x64.tar.gz</a></td></tr>
+</table>
+</div>
+</section>
+
+<footer><span>Crowex · MIT licensed · not affiliated with DuckDuckGo, Anthropic or OpenAI</span><a href="https://github.com/oi3h/crowex">Source on GitHub</a></footer>
+</div>
+</body>
+</html>

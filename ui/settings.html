@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Settings</title>
+<link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
+<style>
+body{min-height:100vh}
+.wrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;max-width:980px;margin:0 auto;padding:36px 28px 80px}
+nav{position:sticky;top:36px;align-self:start;display:grid;gap:2px}
+nav h1{font:600 1.5rem var(--disp);letter-spacing:-.02em;margin:0 0 16px 12px}
+nav a{display:flex;align-items:center;gap:10px;height:36px;padding:0 12px;border-radius:var(--r1);color:var(--mute);text-decoration:none;transition:background var(--fast),color var(--fast)}
+nav a:hover{background:var(--s1);color:var(--ink)}
+nav a.on{background:var(--sheen),var(--s2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+section{display:none;animation:rise var(--mid) var(--ease) both}section.on{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+h2{font:600 1.35rem var(--disp);letter-spacing:-.015em}
+p.lead{color:var(--mute);margin:4px 0 18px}
+h3{font:600 .78rem var(--font);text-transform:uppercase;letter-spacing:.08em;color:var(--faint);margin:26px 0 8px 4px}
+.group{border-radius:var(--r2);background:var(--sheen),var(--s1);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line);overflow:hidden}
+.row{display:flex;align-items:center;gap:16px;min-height:56px;padding:10px 16px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+@media (max-width:760px){.wrap{grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 18px 64px}
+nav{position:static;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px}nav h1{display:none}nav a{flex:none}}
+.row .lbl{flex:1;min-width:0}.row b{display:block;font-weight:500}.row small{display:block;color:var(--mute);font-size:.84rem;margin-top:1px}
+.row .val{font:500 .84rem var(--mono);color:var(--mute);min-width:44px;text-align:right}
+input[type=range]{-webkit-appearance:none;appearance:none;width:clamp(96px,26vw,200px);flex:none;height:4px;border-radius:2px;background:var(--s3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4),0 0 0 4px var(--acc-soft);transition:transform var(--fast) var(--spring)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=color]{-webkit-appearance:none;appearance:none;width:34px;height:34px;border:0;border-radius:50%;padding:0;background:none;cursor:pointer;box-shadow:0 0 0 1px var(--line2)}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}input[type=color]::-webkit-color-swatch{border:0;border-radius:50%}
+select,input.txt{height:36px;min-width:200px;padding:0 12px;border-radius:var(--r1);border:0;background:var(--s2);box-shadow:0 0 0 1px var(--line);color:var(--ink)}
+select:focus,input.txt:focus{box-shadow:0 0 0 1px var(--line2),0 0 0 4px var(--acc-soft)}
+input.txt.wide{min-width:0;flex:1}
+.sw{width:42px;height:24px;border-radius:12px;background:var(--s3);position:relative;flex:none;transition:background var(--mid)}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--ink);transition:transform var(--mid) var(--spring)}
+.sw.on{background:var(--acc)}.sw.on::after{transform:translateX(18px);background:var(--acc-ink)}
+.segm{display:inline-flex;padding:3px;border-radius:999px;background:var(--s2);box-shadow:0 0 0 1px var(--line)}
+.segm button{height:30px;padding:0 14px;border-radius:999px;color:var(--mute);font-size:.88rem;transition:background var(--mid) var(--ease),color var(--mid)}
+.segm button.on{background:var(--s3);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi)}
+.presets{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:30px 10px;padding:16px}
+.pre{aspect-ratio:1.35;border-radius:var(--r2);position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px var(--line);transition:transform var(--mid) var(--spring),box-shadow var(--mid)}
+.pre i{position:absolute;left:14%;right:14%;bottom:18%;height:14%;border-radius:999px}
+.pre span{position:absolute;left:0;right:0;top:calc(100% + 6px);font-size:.76rem;color:var(--mute);text-align:center}
+.pre:hover{transform:translateY(-2px)}.pre.on{box-shadow:0 0 0 2px var(--bg),0 0 0 3px color-mix(in oklab,var(--acc) 75%,transparent)}
+.presets{padding-bottom:36px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 6px 0 12px;border-radius:999px;background:var(--s2);box-shadow:0 0 0 1px var(--line);font-size:.88rem}
+.chip button{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:var(--mute)}.chip button:hover{background:var(--s3);color:var(--ink)}
+.empty{padding:16px;color:var(--faint)}
+kbd{font:500 .8rem var(--mono);padding:3px 7px;border-radius:6px;background:var(--s2);box-shadow:inset 0 -1px 0 var(--line2),0 0 0 1px var(--line);color:var(--ink)}
+textarea{width:100%;height:150px;padding:12px;border-radius:var(--r1);border:0;background:var(--s2);box-shadow:0 0 0 1px var(--line);font:.82rem var(--mono);color:var(--ink);resize:vertical}
+.acts{display:flex;gap:8px;padding:12px 16px}
+.preview{margin:16px;height:120px;border-radius:var(--r2);position:relative;overflow:hidden;background:var(--bg);box-shadow:0 0 0 1px var(--line)}
+.preview .pv-side{position:absolute;left:0;top:0;bottom:0;width:26%;background:var(--sheen)}
+.preview .pv-l{position:absolute;left:10px;top:10px;display:flex;gap:5px}.preview .pv-l i{width:8px;height:8px;border-radius:50%}
+.preview .pv-tab{position:absolute;left:8px;width:calc(26% - 16px);height:14px;border-radius:calc(var(--r1)*.6);background:var(--s1)}
+.preview .pv-tab.on{background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+.preview .pv-bar{position:absolute;left:calc(26% + 40px);right:40px;top:9px;height:16px;border-radius:999px;background:var(--sheen),var(--s1);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+.preview .pv-card{position:absolute;left:26%;right:8px;top:34px;bottom:8px;border-radius:calc(var(--r2)*.7);background:var(--s1);box-shadow:var(--glow)}
+.preview .pv-card::after{content:"";position:absolute;left:16px;top:16px;width:40%;height:8px;border-radius:4px;background:var(--acc);opacity:.8;box-shadow:0 0 calc(var(--u-glow)*14px) var(--acc)}
+</style></head>
+<body>
+<div class="wrap">
+ <nav id="nav"><h1>Settings</h1></nav>
+ <main id="main"></main>
+</div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),send=o=>window.ipc.postMessage(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S,INFO={},tab=location.hash.slice(1)||'look',saveT=0;
+const get=p=>p.split('.').reduce((o,k)=>o[k],S);
+const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v};
+function save(){clearTimeout(saveT);saveT=setTimeout(()=>send({c:'saveSettings',settings:S}),120)}
+const toggle=(p,b,sm)=>`<div class="row"><div class="lbl"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><button class="sw${get(p)?' on':''}" data-t="${p}" aria-pressed="${!!get(p)}" aria-label="${esc(b)}"></button></div>`;
+const range=(p,b,sm,min,max,step,fmt)=>`<div class="row"><div class="lbl"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><input type="range" data-r="${p}" min="${min}" max="${max}" step="${step}" value="${get(p)}" aria-label="${esc(b)}"><span class="val" data-v="${p}">${fmt(get(p))}</span></div>`;
+const color=(p,b)=>`<div class="row"><div class="lbl"><b>${b}</b></div><span class="val">${esc(get(p))}</span><input type="color" data-col="${p}" value="${esc(get(p))}" aria-label="${esc(b)}"></div>`;
+const select=(p,b,sm,opts)=>`<div class="row"><div class="lbl"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><select data-sel="${p}" aria-label="${esc(b)}">${opts.map(([v,n])=>`<option value="${v}"${String(get(p))===String(v)?' selected':''}>${n}</option>`).join('')}</select></div>`;
+const seg=(p,b,sm,opts)=>`<div class="row"><div class="lbl"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><div class="segm">${opts.map(([v,n])=>`<button data-seg="${p}" data-val="${v}" class="${String(get(p))===String(v)?'on':''}">${n}</button>`).join('')}</div></div>`;
+const text=(p,b,sm,ph)=>`<div class="row"><div class="lbl"><b>${b}</b>${sm?`<small>${sm}</small>`:''}</div><input class="txt wide" data-txt="${p}" value="${esc(get(p))}" placeholder="${esc(ph)}" spellcheck="false" maxlength="400" aria-label="${esc(b)}"></div>`;
+const pct=v=>Math.round(v*100)+'%',px=v=>v+'px',mult=v=>(+v).toFixed(2)+'×';
+const SECTIONS={
+ look:['Appearance',()=>`<h2>Appearance</h2><p class="lead">Colors, materials and type. Changes show up everywhere instantly.</p>
+  <div class="group"><div class="preview"><div class="pv-side"></div><div class="pv-l"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="pv-tab on" style="top:30px"></div><div class="pv-tab" style="top:50px"></div><div class="pv-tab" style="top:70px"></div><div class="pv-bar"></div><div class="pv-card"></div></div></div>
+  <h3>Theme</h3><div class="group"><div class="presets">${Object.entries(CX_PRESETS).map(([k,p])=>`<button class="pre${S.appearance.preset===k?' on':''}" data-preset="${k}" style="background:${p.bg}" aria-label="${k} theme"><i style="background:${p.accent}"></i><span>${k[0].toUpperCase()+k.slice(1)}</span></button>`).join('')}</div></div>
+  <h3>Colors</h3><div class="group">${color('appearance.bg','Background')}${color('appearance.ink','Text')}${color('appearance.accent','Accent')}</div>
+  <h3>Materials</h3><div class="group">${range('appearance.shine','Mirror shine','Highlights on surfaces and edges',0,1,.05,pct)}${range('appearance.glow','Soft glow','Light around frames, buttons and focus',0,1,.05,pct)}${range('appearance.radius','Corner roundness','',4,24,1,px)}</div>
+  <h3>Type</h3><div class="group">${select('appearance.font','Font','',[['inter','Inter'],['tight','Inter Tight'],['serif','Inter with serif headings'],['mono','IBM Plex Mono'],['system','System font']])}${range('appearance.scale','Interface size','',.85,1.25,.05,mult)}</div>`],
+ layout:['Layout and motion',()=>`<h2>Layout and motion</h2><p class="lead">How the window is arranged and how it moves.</p>
+  <div class="group">${toggle('appearance.side_open','Expanded sidebar','Off shows a slim rail of site icons (Ctrl+B)')}${range('appearance.side_width','Sidebar width','',200,360,4,px)}${range('appearance.frame','Frame spacing','Gap around the page',4,16,1,px)}${toggle('appearance.compact','Compact toolbar','A shorter top bar')}</div>
+  <h3>Address bar</h3><div class="group">${toggle('appearance.full_url','Show full address','Off shows only the site name')}${toggle('appearance.favicons','Show site icons','Icons are loaded from DuckDuckGo’s icon service')}</div>
+  <h3>Motion</h3><div class="group">${range('appearance.motion','Animation speed','Lower is faster',.5,2,.05,mult)}${toggle('appearance.reduce_motion','Reduce motion','Turns animations off')}</div>`],
+ search:['Search and startup',()=>`<h2>Search and startup</h2><p class="lead">What happens when you type and when Crowex opens.</p>
+  <div class="group">${select('search.engine','Search engine','',[['duckduckgo','DuckDuckGo'],['ddglite','DuckDuckGo Lite'],['startpage','Startpage'],['brave','Brave Search'],['google','Google'],['bing','Bing'],['custom','Custom']])}${S.search.engine==='custom'?text('search.custom','Custom search address','Use {q} where the search words go','https://example.com/search?q={q}'):''}</div>
+  <h3>On startup</h3><div class="group">${seg('startup.mode','Open with','',[['newtab','New tab'],['restore','Last session'],['home','Home page']])}${S.startup.mode==='home'?text('startup.home','Home page','','https://'):''}</div>`],
+ privacy:['Privacy and protection',()=>`<h2>Privacy and protection</h2><p class="lead">${(INFO.domains||0).toLocaleString()} blocked domains and ${(INFO.cosmetic||0).toLocaleString()} ad-box rules are built in.</p>
+  <div class="group">${seg('privacy.level','Ad and tracker blocking','Aggressive also blocks first-party trackers',[[0,'Off'],[1,'Standard'],[2,'Aggressive']])}${toggle('privacy.cosmetic','Hide empty ad boxes','Removes the gaps ads leave behind')}${toggle('privacy.youtube','Skip video ads','Skips and hides ads on YouTube')}${seg('privacy.cookies','Cookie banners','',[[0,'Show'],[1,'Hide'],[2,'Reject']])}${toggle('privacy.gpc','Global Privacy Control','Tells sites not to sell or share your data')}${toggle('privacy.https_first','HTTPS first','Typed addresses open securely')}</div>
+  <h3>Sites with protection off</h3><div class="group">${S.privacy.allow.length?`<div class="chips">${S.privacy.allow.map((h,i)=>`<span class="chip">${esc(h)}<button data-unallow="${i}" aria-label="Turn protection back on for ${esc(h)}"><svg class="i" style="width:12px;height:12px"><path d="M7 7l10 10M17 7 7 17"/></svg></button></span>`).join('')}</div>`:'<div class="empty">None. Use the shield in the toolbar to make an exception.</div>'}</div>
+  <h3>Browsing data</h3><div class="group"><div class="row"><div class="lbl"><b>Clear browsing data</b><small>Cookies, cache, history and sign-ins for every site</small></div><button class="btn ghost" data-act="clearData">Clear now</button></div></div>
+  <p class="lead" style="margin-top:14px;font-size:.82rem">Changes apply to pages you open next. Block lists: StevenBlack hosts (MIT) and EasyList / EasyPrivacy (CC BY-SA 3.0).</p>`],
+ ai:['AI panel',()=>`<h2>AI panel</h2><p class="lead">A side panel for Claude, ChatGPT or Codex, next to any page. Open it with Ctrl+Shift+A.</p>
+  <div class="group">${seg('ai.provider','Assistant','',[['claude','Claude'],['chatgpt','ChatGPT'],['codex','Codex'],['custom','Custom']])}${S.ai.provider==='custom'?text('ai.custom','Custom address','Any web chat app','https://'):''}${range('ai.width','Panel width','',320,640,10,px)}</div>
+  <p class="lead" style="margin-top:14px;font-size:.84rem">The send button puts the page title, its address and any text you selected into the chat box. Nothing is sent until you press send in the chat.</p>`],
+ keys:['Keyboard',()=>`<h2>Keyboard</h2><p class="lead">Shortcuts work everywhere, including inside pages.</p><div class="group">${[['Ctrl T','New tab'],['Ctrl W','Close tab'],['Ctrl Shift T','Reopen closed tab'],['Ctrl L','Address bar'],['Ctrl R or F5','Reload'],['Ctrl Tab','Next tab'],['Ctrl Shift Tab','Previous tab'],['Ctrl 1 to 9','Go to tab'],['Alt ← / Alt →','Back / forward'],['Ctrl F','Find on page'],['Ctrl + / − / 0','Zoom in, out, reset'],['Ctrl D','Add page to favorites'],['Ctrl B','Toggle sidebar'],['Ctrl Shift A','AI panel'],['Ctrl ,','Settings'],['F12','Developer tools (when on)']].map(([k,d])=>`<div class="row"><div class="lbl"><b>${d}</b></div>${k.split(' or ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</div>`).join('')}</div>
+  <h3>Developers</h3><div class="group">${toggle('devtools','Developer tools','F12 or Ctrl+Shift+I opens the inspector')}</div>`],
+ about:['About',()=>`<h2>About Crowex</h2><p class="lead">Version ${esc(INFO.version||'')} · ${esc(INFO.platform||'')} · engine ${esc(INFO.engine||'')}</p>
+  <div class="group"><div class="row"><div class="lbl"><b>Your data</b><small>${esc(INFO.data_dir||'')}</small></div></div><div class="row"><div class="lbl"><b>Installed</b><small>${INFO.installed?'Yes, for this user':'No, running as a portable app'}</small></div></div></div>
+  <h3>Back up or move your settings</h3><div class="group"><div style="padding:12px 16px"><textarea id="ie" spellcheck="false" aria-label="Settings as JSON">${esc(JSON.stringify(S,null,2))}</textarea></div><div class="acts"><button class="btn ghost" data-act="import">Apply pasted settings</button><span style="flex:1"></span><button class="btn ghost" data-act="reset">Reset everything to defaults</button></div></div>`]
+};
+function paintNav(){$('#nav').innerHTML='<h1>Settings</h1>'+Object.entries(SECTIONS).map(([k,[n]])=>`<a href="#${k}" class="${k===tab?'on':''}">${n}</a>`).join('')}
+function paint(){const st=document.scrollingElement.scrollTop;$('#main').innerHTML=`<section class="on">${SECTIONS[tab][1]()}</section>`;document.scrollingElement.scrollTop=st}
+window.cxSettings=s=>{S=s;cxApply(s);if(!document.activeElement||!document.activeElement.matches('input[type=range],input.txt,textarea'))paint()};
+Promise.all([fetch('settings.json').then(r=>r.json()),fetch('info.json').then(r=>r.json())]).then(([s,i])=>{INFO=i;S=s;cxApply(s);paintNav();paint()});
+addEventListener('hashchange',()=>{tab=location.hash.slice(1)||'look';if(!SECTIONS[tab])tab='look';paintNav();window.scrollTo(0,0);paint()});
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-t],[data-preset],[data-seg],[data-unallow],[data-act]');if(!t)return;const d=t.dataset;
+  if(d.t){set(d.t,!get(d.t));cxApply(S);paint();save()}
+  if(d.preset){const p=CX_PRESETS[d.preset];Object.assign(S.appearance,{preset:d.preset,bg:p.bg,ink:p.ink,accent:p.accent});cxApply(S);paint();save()}
+  if(d.seg){const cur=get(d.seg);set(d.seg,typeof cur==='number'?+d.val:d.val);paint();save()}
+  if(d.unallow){S.privacy.allow.splice(+d.unallow,1);paint();save()}
+  if(d.act==='clearData')send({c:'clearData'});
+  if(d.act==='reset')send({c:'resetSettings'});
+  if(d.act==='import'){try{const v=JSON.parse($('#ie').value);send({c:'saveSettings',settings:v})}catch{$('#ie').style.boxShadow='0 0 0 1.5px #e5484d'}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.r){set(d.r,+t.value);const v=document.querySelector(`[data-v="${d.r}"]`);if(v)v.textContent=({'appearance.radius':px,'appearance.side_width':px,'appearance.frame':px,'ai.width':px,'appearance.scale':mult,'appearance.motion':mult}[d.r]||pct)(+t.value);cxApply(S);save()}
+  if(d.col){set(d.col,t.value);S.appearance.preset='custom';t.previousElementSibling.textContent=t.value;cxApply(S);save()}
+  if(d.txt){set(d.txt,t.value);save()}
+});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.sel){set(d.sel,e.target.value);cxApply(S);paint();save()}});
+</script>
+</body></html>

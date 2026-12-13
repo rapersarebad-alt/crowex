@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>New tab</title>
+<link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
+<style>
+html,body{height:100%}
+body{display:grid;place-items:center;background:radial-gradient(90% 70% at 50% 0%,color-mix(in oklab,var(--acc) calc(var(--u-glow)*9%),var(--bg)),var(--bg) 62%);overflow:hidden}
+main{width:min(640px,calc(100% - 48px));text-align:center;margin-top:-6vh;animation:rise var(--slow) var(--ease) both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.mark{width:64px;height:64px;margin:0 auto 26px;border-radius:20px;display:grid;place-items:center;background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),var(--glow)}
+.mark svg{width:36px;height:36px;fill:var(--ink)}
+form{position:relative;display:flex;align-items:center;gap:12px;height:52px;padding:0 20px;border-radius:999px;background:var(--sheen),var(--s1);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line);transition:box-shadow var(--mid) var(--ease),background var(--mid)}
+form:focus-within{background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line2),0 0 0 5px var(--acc-soft),0 0 calc(var(--u-glow)*40px) color-mix(in oklab,var(--acc) calc(var(--u-glow)*18%),transparent)}
+form input{flex:1;height:100%;background:none;border:0;font-size:1.08rem;color:var(--ink)}
+form input::placeholder{color:var(--faint)}
+form .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:34px}
+.fav{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 10px;border-radius:var(--r2);color:var(--mute);text-decoration:none;transition:background var(--fast),color var(--fast),transform var(--mid) var(--spring)}
+.fav:hover{background:var(--s1);color:var(--ink);transform:translateY(-2px)}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line);font:600 17px var(--disp);color:var(--ink);overflow:hidden}
+.ico img{width:22px;height:22px}
+.fav span.n{font-size:.82rem;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav .rm{position:absolute;top:6px;right:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--s3);opacity:0;transition:opacity var(--fast)}
+.fav:hover .rm{opacity:1}.rm svg{width:12px;height:12px}
+.add .ico{background:none;box-shadow:inset 0 0 0 1.5px var(--line2);color:var(--mute)}
+dialog{margin:auto;border:0;padding:22px;border-radius:var(--r3);width:min(360px,90vw);background:var(--sheen),var(--s1);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line),0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:color-mix(in oklab,var(--bg) 60%,transparent);backdrop-filter:blur(6px)}
+dialog h2{font:600 1.15rem var(--disp);margin-bottom:14px}
+dialog input{width:100%;height:42px;padding:0 14px;margin-bottom:10px;border-radius:var(--r1);border:0;background:var(--s2);box-shadow:0 0 0 1px var(--line)}
+dialog input:focus{box-shadow:0 0 0 1px var(--line2),0 0 0 4px var(--acc-soft)}
+dialog .acts{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="crow" viewBox="0 0 24 24"><path d="M2.6 15.2c2.6-.2 4.8-1.3 6.5-3.3C10.8 9.6 12.9 7.6 15.7 7.3c1.3-.1 2.4.2 3.2.9l2.7-.6-1.9 1.7c.3.6.4 1.3.3 2-.4 3.4-3.5 5.7-7.1 6.2l1.7 3.4h-1.6l-1.6-3.2-1.5.1 1.1 3.1H9.6l-1.3-3.2c-2.4-.3-4.4-1.2-5.7-2.5z"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol></svg>
+<main>
+ <div class="mark"><svg><use href="#crow"/></svg></div>
+ <form id="f" autocomplete="off"><input id="q" placeholder="Search or enter address" aria-label="Search or enter address" autofocus spellcheck="false"><span class="eng" id="eng"></span></form>
+ <div class="grid" id="g"></div>
+</main>
+<dialog id="dlg"><form method="dialog" id="df"><h2>Add a favorite</h2><input id="dn" placeholder="Name" maxlength="40" required><input id="du" placeholder="Address, like example.com" maxlength="300" required><div class="acts"><button class="btn ghost" value="cancel" formnovalidate type="submit">Cancel</button><button class="btn" value="ok" type="submit">Add</button></div></form></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),send=o=>window.ipc.postMessage(JSON.stringify(o));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const NAMES={duckduckgo:'DuckDuckGo',ddglite:'DuckDuckGo Lite',startpage:'Startpage',brave:'Brave Search',google:'Google',bing:'Bing',custom:'Custom search'};
+let S;
+function host(u){try{return new URL(/^[a-z]+:\/\//i.test(u)?u:'https://'+u).hostname}catch{return ''}}
+function paint(){
+  $('#eng').textContent=NAMES[S.search.engine]||'';
+  $('#g').innerHTML=S.favorites.map((f,i)=>{const h=host(f.url);return `<a class="fav" href="#" data-i="${i}" title="${esc(f.url)}"><span class="ico">${S.appearance.favicons&&h?`<img alt="" src="https://icons.duckduckgo.com/ip3/${encodeURIComponent(h)}.ico" onerror="this.replaceWith(document.createTextNode('${esc(f.name[0]||'?').toUpperCase()}'))">`:esc((f.name[0]||'?').toUpperCase())}</span><span class="n">${esc(f.name)}</span><span class="rm" data-rm="${i}" role="button" aria-label="Remove ${esc(f.name)}"><svg><use href="#x"/></svg></span></a>`}).join('')
+    +(S.favorites.length<24?`<a class="fav add" href="#" data-add><span class="ico">+</span><span class="n">Add</span></a>`:'');
+}
+window.cxSettings=s=>{S=s;cxApply(s);paint()};
+fetch('settings.json').then(r=>r.json()).then(cxSettings);
+$('#f').addEventListener('submit',e=>{e.preventDefault();const v=$('#q').value.trim();if(v)send({c:'nav',q:v})});
+$('#g').addEventListener('click',e=>{
+  e.preventDefault();
+  const rm=e.target.closest('[data-rm]');if(rm){const f=S.favorites.slice();f.splice(+rm.dataset.rm,1);send({c:'favorites',list:f});return}
+  if(e.target.closest('[data-add]')){$('#df').reset();$('#dlg').showModal();return}
+  const a=e.target.closest('[data-i]');if(a)send({c:'nav',q:S.favorites[+a.dataset.i].url});
+});
+$('#dlg').addEventListener('close',()=>{if($('#dlg').returnValue!=='ok')return;const n=$('#dn').value.trim(),u=$('#du').value.trim();if(n&&u)send({c:'favorites',list:S.favorites.concat([{name:n,url:u}])})});
+</script>
+</body></html>

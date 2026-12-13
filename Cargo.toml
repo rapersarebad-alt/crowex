@@ -1,0 +1,49 @@
+[package]
+name = "crowex"
+version = "1.0.0"
+edition = "2024"
+description = "Crowex, a calm private browser"
+license = "MIT"
+build = "build.rs"
+
+[dependencies]
+wry = { version = "0.58", features = ["devtools"] }
+tao = "0.38"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+dirs = "7"
+url = "2"
+flate2 = "1"
+http = "1"
+
+[target.'cfg(windows)'.dependencies]
+webview2-com = "0.39"
+windows = { version = "0.62", features = ["Win32_Foundation", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_System_Com"] }
+mslnk = "0.1"
+winreg = "0.56"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+gtk = "0.19"
+webkit2gtk = { version = "3", features = ["v2_40"] }
+
+[build-dependencies]
+winresource = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[package.metadata.deb]
+maintainer = "oi3h"
+copyright = "2026 oi3h"
+extended-description = "A calm, private browser with a built-in ad, tracker and cookie-banner blocker and an AI side panel."
+depends = "libwebkit2gtk-4.1-0, libgtk-3-0"
+section = "web"
+assets = [
+  ["target/release/crowex", "usr/bin/", "755"],
+  ["pkg/crowex.desktop", "usr/share/applications/", "644"],
+  ["assets/icon256.png", "usr/share/icons/hicolor/256x256/apps/crowex.png", "644"],
+]

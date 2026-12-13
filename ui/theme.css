@@ -1,0 +1,53 @@
+/* Crowex design tokens. Shared by the window chrome and every crowex:// page.
+   theme.js writes the --u-* inputs from settings; everything else derives from them. */
+@font-face{font-family:CxInter;font-weight:400;font-display:block;src:url(fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:CxInter;font-weight:500;font-display:block;src:url(fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:CxInter;font-weight:600;font-display:block;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:CxTight;font-weight:500;font-display:block;src:url(fonts/inter-tight-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:CxTight;font-weight:600;font-display:block;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:CxMono;font-weight:500;font-display:block;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:CxSerif;font-weight:500;font-display:block;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+
+:root{
+  --u-bg:#0a0a0b;--u-ink:#e9e6df;--u-accent:#e9e6df;--u-shine:.55;--u-glow:.5;--u-r:14px;--u-scale:1;--u-motion:1;
+  --u-font:CxInter;--u-disp:CxTight;
+  --bg:var(--u-bg);
+  --s1:color-mix(in oklab,var(--u-bg),var(--u-ink) 4%);
+  --s2:color-mix(in oklab,var(--u-bg),var(--u-ink) 7%);
+  --s3:color-mix(in oklab,var(--u-bg),var(--u-ink) 11%);
+  --ink:var(--u-ink);
+  --mute:color-mix(in oklab,var(--u-ink),var(--u-bg) 42%);
+  --faint:color-mix(in oklab,var(--u-ink),var(--u-bg) 66%);
+  --line:color-mix(in oklab,var(--u-ink) 8%,transparent);
+  --line2:color-mix(in oklab,var(--u-ink) 14%,transparent);
+  --acc:var(--u-accent);
+  --acc-ink:color-mix(in oklab,var(--u-accent),var(--u-bg) 92%);
+  --acc-soft:color-mix(in oklab,var(--u-accent) 16%,transparent);
+  /* mirror shine: a hairline highlight on top edges plus a slow diagonal sheen */
+  --hi:color-mix(in oklab,white calc(var(--u-shine) * 22%),transparent);
+  --sheen:linear-gradient(135deg,color-mix(in oklab,white calc(var(--u-shine) * 7%),transparent) 0%,transparent 38%,transparent 62%,color-mix(in oklab,white calc(var(--u-shine) * 4%),transparent) 100%);
+  --glow:0 0 0 1px var(--line),0 18px 48px -18px color-mix(in oklab,var(--u-accent) calc(var(--u-glow) * 30%),transparent),0 0 calc(var(--u-glow) * 42px) color-mix(in oklab,var(--u-accent) calc(var(--u-glow) * 12%),transparent);
+  --r1:calc(var(--u-r) * .6);--r2:var(--u-r);--r3:calc(var(--u-r) * 1.5);
+  --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.32,.5,1);
+  --fast:calc(140ms * var(--u-motion));--mid:calc(240ms * var(--u-motion));--slow:calc(420ms * var(--u-motion));
+  --font:var(--u-font),system-ui,-apple-system,"Segoe UI",sans-serif;--disp:var(--u-disp),var(--font);--mono:CxMono,ui-monospace,monospace;
+  color-scheme:dark;
+}
+:root.light{color-scheme:light}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{font-size:calc(14px * var(--u-scale))}
+body{font:400 1rem/1.45 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer;padding:0}
+:focus{outline:none}
+:focus-visible{outline:2px solid color-mix(in oklab,var(--acc) 70%,transparent);outline-offset:2px}
+input:not([type=range]):not([type=color]):focus-visible,select:focus-visible,textarea:focus-visible{outline:none}
+::selection{background:color-mix(in oklab,var(--acc) 30%,transparent)}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.glass{background:var(--sheen),var(--s1);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:2.6rem;padding:0 1.2rem;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:600;box-shadow:inset 0 1px 0 color-mix(in oklab,white 40%,transparent),0 8px 24px -10px color-mix(in oklab,var(--acc) calc(var(--u-glow)*80%),transparent);transition:transform var(--fast) var(--ease),filter var(--fast)}
+.btn:hover{filter:brightness(1.06)}.btn:active{transform:scale(.97)}
+.btn.ghost{background:var(--sheen),var(--s2);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line)}
+.btn:disabled{opacity:.45;pointer-events:none}
+@media (prefers-reduced-motion:reduce){:root{--u-motion:0}}
+:root.still *{animation:none!important;transition:none!important}

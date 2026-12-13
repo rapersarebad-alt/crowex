@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Crowex
+GenericName=Web Browser
+Comment=Browse calmly and privately
+Exec=crowex %U
+Icon=crowex
+Terminal=false
+Categories=Network;WebBrowser;
+MimeType=text/html;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=crowex
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=crowex
