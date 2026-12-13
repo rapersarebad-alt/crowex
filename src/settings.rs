@@ -26,8 +26,8 @@ pub struct Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         Self {
-            preset: "nocta".into(), bg: "#0a0a0b".into(), ink: "#e9e6df".into(), accent: "#e9e6df".into(),
-            shine: 0.55, glow: 0.5, radius: 14, font: "inter".into(), scale: 1.0, motion: 1.0,
+            preset: "liquid".into(), bg: "#161b26".into(), ink: "#f2f4f8".into(), accent: "#0a84ff".into(),
+            shine: 0.55, glow: 0.5, radius: 16, font: "inter".into(), scale: 1.0, motion: 1.0,
             reduce_motion: false, favicons: true, full_url: false, compact: false, side_width: 248,
             side_open: true, frame: 8,
         }
@@ -41,8 +41,8 @@ impl Default for Search { fn default() -> Self { Self { engine: "duckduckgo".int
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(default)]
-pub struct Startup { pub mode: String, pub home: String }
-impl Default for Startup { fn default() -> Self { Self { mode: "newtab".into(), home: String::new() } } }
+pub struct Startup { pub mode: String, pub home: String, pub widgets: bool }
+impl Default for Startup { fn default() -> Self { Self { mode: "newtab".into(), home: String::new(), widgets: true } } }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(default)]
@@ -170,7 +170,7 @@ mod tests {
         s.search.engine = "custom".into();
         s.search.custom = "javascript:alert(1)".into();
         let s = s.sanitize();
-        assert_eq!(s.appearance.bg, "#0a0a0b");
+        assert_eq!(s.appearance.bg, "#161b26");
         assert_eq!(s.appearance.shine, 0.55);
         assert_eq!(s.appearance.radius, 24);
         assert_eq!(s.privacy.level, 2);

@@ -685,6 +685,7 @@ impl App {
         if !is_internal(uri) { return }
         match c {
             "nav" => if let Some(q) = v["q"].as_str() { self.active = id; self.navigate(q) },
+            "panel" => self.open_panel(true),
             "favorites" => if let Ok(list) = serde_json::from_value::<Vec<Fav>>(v["list"].clone()) { let mut s = self.s.clone(); s.favorites = list; self.set_settings(s); },
             "saveSettings" => if let Ok(mut s) = serde_json::from_value::<Settings>(v["settings"].clone()) {
                 s.onboarded = true;
