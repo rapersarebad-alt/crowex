@@ -106,7 +106,7 @@ const PROGID: &str = r"Software\Classes\CrowexHTML";
 fn start_menu() -> std::path::PathBuf { dirs::data_dir().unwrap_or_default().join(r"Microsoft\Windows\Start Menu\Programs\Crowex.lnk") }
 fn desktop() -> Option<std::path::PathBuf> { dirs::desktop_dir().map(|d| d.join("Crowex.lnk")) }
 
-fn shortcut(target: &Path, at: &Path) -> Result<(), String> {
+fn shortcut(target: &Path, at: &Path) -> std::result::Result<(), String> {
     let mut l = mslnk::ShellLink::new(target).map_err(|e| e.to_string())?;
     l.set_name(Some("Crowex".into()));
     l.set_icon_location(Some(target.display().to_string()));
@@ -114,7 +114,7 @@ fn shortcut(target: &Path, at: &Path) -> Result<(), String> {
     l.create_lnk(at).map_err(|e| e.to_string())
 }
 
-pub fn register(target: &Path, desk: bool, menu: bool) -> Result<(), String> {
+pub fn register(target: &Path, desk: bool, menu: bool) -> std::result::Result<(), String> {
     if menu { shortcut(target, &start_menu())? }
     if desk { if let Some(d) = desktop() { shortcut(target, &d)? } }
     let exe = target.display().to_string();

@@ -378,6 +378,8 @@ impl App {
         let dl = self.paths.downloads.clone();
         let bg = self.s.appearance.bg.clone();
         let devtools = self.s.devtools;
+        #[cfg(windows)]
+        let proto = protocol(self.shared.clone(), Arc::new(self.info()));
         #[allow(unused_mut)]
         let mut b = Self::builder(&mut self.ctx, &bg, devtools)
             .with_url(&target)
@@ -397,7 +399,7 @@ impl App {
                 let _ = p6.send_event(Ev::Download(path.and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(), Some(ok)));
             });
         #[cfg(windows)]
-        { b = b.with_custom_protocol("crowex".into(), protocol(self.shared.clone(), Arc::new(self.info()))); }
+        { b = b.with_custom_protocol("crowex".into(), proto); }
         #[cfg(target_os = "linux")]
         let view = build_on(&self.fixed, b);
         #[cfg(not(target_os = "linux"))]
