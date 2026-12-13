@@ -37,7 +37,7 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .tab.on{background:var(--card);color:var(--ink);box-shadow:var(--edge)}
 /* signal marker: a bar on the tab's leading edge (left in the sidebar, top in the strip) */
 .tab::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--fc,transparent)}
-.tab[data-flag]:not(.on){background:color-mix(in oklab,var(--fc) 26%,transparent);color:var(--ink)}
+.tab[data-flag]:not(.on){background:color-mix(in oklab,var(--fc) 14%,transparent);color:var(--ink)}
 .fav{width:16px;height:16px;border-radius:4px;flex:none;display:grid;place-items:center;font:600 10px/1 var(--disp);background:var(--s3);color:var(--ink);overflow:hidden}
 .fav img{width:16px;height:16px;display:block}
 .fav .lt{width:100%;height:100%;display:grid;place-items:center}
@@ -74,7 +74,7 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .ib{width:32px;height:32px;border-radius:var(--r1);display:grid;place-items:center;color:var(--mute);transition:background var(--fast),color var(--fast)}
 .ib:hover{background:var(--s2);color:var(--ink)}.ib:active{background:var(--s3)}
 .ib.on{color:var(--acc-ink);background:var(--acc)}
-#bell.set{color:var(--yellow-i);background:color-mix(in oklab,var(--yellow) 55%,transparent)}
+#bell.set{color:var(--yellow-i);background:color-mix(in oklab,var(--yellow) 22%,transparent)}
 #gear{display:none}.top #gear{display:grid}
 .bar-mid{position:absolute;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 330px));transition:width var(--mid) var(--ease)}
 .agent .bar-mid{width:min(560px,calc(100% - 600px))}
@@ -100,16 +100,16 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 #rem{gap:6px;padding:0 4px 0 12px;font-size:.86rem;color:var(--mute)}
 #rem .lbl{white-space:nowrap;margin-right:auto;color:var(--yellow-i);font-weight:600;display:flex;align-items:center;gap:6px}
 #rem button.ch{height:26px;padding:0 9px;border-radius:calc(var(--r1) - 2px);white-space:nowrap;color:var(--ink);background:var(--s1);box-shadow:var(--edge)}
-#rem button.ch:hover{background:var(--yellow);color:var(--yellow-i)}
+#rem button.ch:hover{background:color-mix(in oklab,var(--yellow) 24%,transparent);color:var(--yellow-i)}
 #rem{box-shadow:0 0 0 1.5px var(--yellow)}
 #toast{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 14px;border-radius:var(--r2);font-size:.9rem;font-weight:500;background:var(--card);box-shadow:0 0 0 1.5px var(--line2);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity var(--mid) var(--ease),transform var(--mid) var(--ease);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #toast.on{opacity:1;transform:none}
-#toast[data-flag]{background:color-mix(in oklab,var(--fc) 40%,var(--card));box-shadow:0 0 0 1.5px var(--fc);color:var(--fci)}
+#toast[data-flag]{background:color-mix(in oklab,var(--fc) 14%,var(--card));box-shadow:0 0 0 1.5px var(--fc);color:var(--fci)}
 .bar-r{margin-left:auto}
-.badge{position:absolute;transform:translate(10px,-10px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;font:600 10px/16px var(--font);text-align:center;background:var(--teal);color:var(--teal-i);box-shadow:0 0 0 2px var(--bg)}
+.badge{position:absolute;transform:translate(10px,-10px);min-width:16px;height:16px;padding:0 4px;border-radius:8px;font:600 10px/16px var(--font);text-align:center;background:var(--teal-i);color:#fff;box-shadow:0 0 0 2px var(--bg)}
 .shield{position:relative}
 .shield.off{color:var(--red-i)}
-#agent{display:none;align-items:center;gap:8px;height:28px;padding:0 4px 0 10px;border-radius:999px;background:var(--purple);color:var(--purple-i);font-size:.8rem;font-weight:600;white-space:nowrap}
+#agent{display:none;align-items:center;gap:8px;height:28px;padding:0 4px 0 10px;border-radius:999px;background:var(--purple);color:#fff;font-size:.8rem;font-weight:600;white-space:nowrap}
 #agent i{width:7px;height:7px;border-radius:50%;background:currentColor;animation:pulse 1.4s ease-in-out infinite}
 @keyframes pulse{50%{opacity:.25}}
 #agent button{height:22px;padding:0 8px;border-radius:999px;background:var(--card);color:var(--purple-i);font-weight:600;font-size:.76rem}
@@ -145,7 +145,7 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .crow{width:64px;height:64px;margin:0 auto 16px;border-radius:22%;display:grid;place-items:center;color:var(--acc-ink);background:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc),black 8%)}
 .crow svg{width:38px;height:38px;fill:currentColor;stroke:none}
 .sbox .tile{width:58px;height:58px;border-radius:22%;margin:0 auto 16px}.sbox .tile svg{width:30px;height:30px}
-.sbox h1{font:700 1.55rem/1.2 var(--disp);letter-spacing:-.02em}
+.sbox h1{font:700 var(--t-1)/1.2 var(--disp);letter-spacing:-.02em}
 .sbox p.sub{margin:8px auto 0;max-width:360px;color:var(--mute);font-size:.95rem}
 .opts{margin:22px 0 0;text-align:left;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);overflow:hidden}
 .opt{display:flex;align-items:center;gap:14px;min-height:54px;padding:10px 16px;cursor:pointer;position:relative;transition:background var(--fast)}
@@ -157,7 +157,7 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .opt.on .chk{background:var(--acc);box-shadow:none;color:var(--acc-ink)}
 .opt.on .chk::after{content:"";width:10px;height:6px;border:solid currentColor;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .legend{margin-top:20px;display:grid;gap:8px;text-align:left}
-.legend div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r1);background:color-mix(in oklab,var(--c) 28%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.legend div{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r1);background:color-mix(in oklab,var(--c) 12%,transparent);box-shadow:inset 3px 0 0 var(--c)}
 .legend b{font-weight:600;min-width:92px;color:var(--ink)}.legend span{color:var(--mute);font-size:.88rem}
 .swatches{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 12px;margin-top:22px;padding-bottom:14px}
 .swatch{aspect-ratio:1.2;border-radius:var(--r2);position:relative;box-shadow:0 0 0 1px var(--line2);transition:box-shadow var(--mid)}
@@ -322,8 +322,8 @@ function paintAddr(){
 /* ---------- tabs ---------- */
 function favi(t){
   if(t.internal||t.blank)return '<svg class="i" style="width:12px;height:12px;fill:currentColor;stroke:none"><use href="#i-crow"/></svg>';
-  const h=(t.host_display||'?').replace(/^www\./,''),c=['indigo','purple','pink','orange','teal'][[...h].reduce((n,ch)=>n*31+ch.charCodeAt(0)>>>0,7)%5];
-  const letter=`<span class="lt" style="background:var(--${c});color:var(--${c}-i)">${esc(h[0]||'?').toUpperCase()}</span>`;
+  const h=(t.host_display||'?').replace(/^www\./,''),c=['indigo','purple','orange','teal','brown'][[...h].reduce((n,ch)=>n*31+ch.charCodeAt(0)>>>0,7)%5];
+  const letter=`<span class="lt" style="background:color-mix(in oklab,var(--${c}) 84%,black);color:#fff">${esc(h[0]||'?').toUpperCase()}</span>`;
   return S&&S.appearance.favicons&&t.host?`<img alt="" src="https://icons.duckduckgo.com/ip3/${encodeURIComponent(t.host)}.ico" onerror="this.outerHTML=this.dataset.l" data-l="${esc(letter)}">`:letter;
 }
 function paintTabs(){

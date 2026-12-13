@@ -1,12 +1,12 @@
 // Applies Crowex settings to CSS variables. Shared by chrome.html and the crowex:// pages.
 window.CX_PRESETS={
-  paper:{bg:'#f6f4ef',ink:'#2b2e35',accent:'#8fb3ea'},
-  mist:{bg:'#eef2f5',ink:'#27303b',accent:'#9fd3cc'},
-  sage:{bg:'#f0f4ee',ink:'#2c352c',accent:'#acd3a5'},
-  blush:{bg:'#f9f2f2',ink:'#3a2e31',accent:'#efb0bf'},
-  lavender:{bg:'#f3f1f8',ink:'#2f2b3a',accent:'#c3b3f0'},
-  slate:{bg:'#1f2228',ink:'#e6e8ec',accent:'#a3c3f0'},
-  night:{bg:'#181a22',ink:'#e4e6ef',accent:'#c0b3f2'},
+  light:{bg:'#f2f2f7',ink:'#1d1d1f',accent:'#007aff'},
+  dark:{bg:'#1c1c1e',ink:'#f5f5f7',accent:'#0a84ff'},
+  graphite:{bg:'#ececee',ink:'#1d1d1f',accent:'#8e8e93'},
+  sand:{bg:'#f4f1ea',ink:'#2a261f',accent:'#a2845e'},
+  mint:{bg:'#eef6f4',ink:'#16201e',accent:'#00a89f'},
+  orchid:{bg:'#f5f1f8',ink:'#231a2a',accent:'#af52de'},
+  midnight:{bg:'#111827',ink:'#eef1f7',accent:'#5e5ce6'},
   nocta:{bg:'#0a0a0b',ink:'#e9e6df',accent:'#e9e6df'}
 };
 window.CX_FONTS={inter:['CxInter','CxTight'],tight:['CxTight','CxTight'],system:['system-ui','system-ui'],serif:['CxInter','CxSerif'],mono:['CxMono','CxMono']};

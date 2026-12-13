@@ -5,17 +5,17 @@
 body{min-height:100vh;background:var(--wall) fixed}
 .wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px;max-width:1000px;margin:0 auto;padding:28px 24px 80px}
 nav{position:sticky;top:28px;align-self:start;display:grid;gap:2px;padding:10px;border-radius:var(--r3);background:var(--sheen),var(--glass);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--edge),var(--lift)}
-nav h1{font:700 1.55rem var(--disp);letter-spacing:-.025em;margin:6px 0 12px 8px}
+nav h1{font:700 var(--t-large) var(--disp);letter-spacing:-.025em;margin:6px 0 12px 8px}
 nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;border-radius:calc(var(--r1) + 2px);color:var(--ink);text-decoration:none;font-weight:500;transition:background var(--fast)}
 nav a .tile{width:26px;height:26px;border-radius:7px}nav a .tile svg{width:15px;height:15px}
 nav a:hover{background:color-mix(in oklab,var(--u-ink) 6%,transparent)}
-nav a.on{background:var(--card);box-shadow:var(--edge);font-weight:600}
+nav a.on{background:var(--acc);color:var(--acc-ink)}
 section{display:none;animation:rise var(--mid) var(--ease) both}section.on{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 24px 22px;border-radius:var(--r3);background:var(--sheen),var(--card);box-shadow:var(--edge),var(--lift)}
 .head .tile{width:58px;height:58px;border-radius:22%;margin-bottom:12px}.head .tile svg{width:32px;height:32px}
 .head+.group{margin-top:20px}
-h2{font:700 1.45rem var(--disp);letter-spacing:-.022em}
+h2{font:700 var(--t-1) var(--disp);letter-spacing:-.022em}
 p.lead{color:var(--mute);margin:4px 0 0;max-width:460px}
 p.note{color:var(--mute);font-size:.84rem;margin:10px 16px 0}
 h3{font:500 .82rem var(--font);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:26px 0 7px 16px}
@@ -78,7 +78,7 @@ code.cmd{display:block;font:.8rem/1.5 var(--mono);padding:10px 12px;border-radiu
 'use strict';
 const $=s=>document.querySelector(s),send=o=>window.ipc.postMessage(JSON.stringify(o));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TILE={look:'pink',layout:'indigo',search:'orange',privacy:'teal',ai:'purple',keys:'gray',about:'gray'};
+const TILE={look:'indigo',layout:'blue',search:'orange',privacy:'teal',ai:'purple',keys:'gray',about:'brown'};
 const tile=k=>`<span class="tile" style="--c:var(--${TILE[k]});--ci:var(--${TILE[k]}-i)"><svg><use href="#s-${k}"/></svg></span>`;
 let S,INFO={},tab=location.hash.slice(1)||'look',saveT=0;
 const get=p=>p.split('.').reduce((o,k)=>o[k],S);

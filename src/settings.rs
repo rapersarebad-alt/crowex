@@ -28,7 +28,7 @@ pub struct Appearance {
 impl Default for Appearance {
     fn default() -> Self {
         Self {
-            preset: "paper".into(), bg: "#f6f4ef".into(), ink: "#2b2e35".into(), accent: "#8fb3ea".into(),
+            preset: "light".into(), bg: "#f2f2f7".into(), ink: "#1d1d1f".into(), accent: "#007aff".into(),
             shine: 0.15, glow: 0.0, radius: 12, font: "inter".into(), scale: 1.0, motion: 1.0,
             reduce_motion: false, favicons: true, full_url: false, compact: false, side_width: 248,
             side_open: true, frame: 8, tabs: "side".into(),
@@ -200,7 +200,7 @@ mod tests {
         s.todos = vec![Todo { text: "x".repeat(500), done: true }, Todo::default()];
         s.agent.key = "\"; rm".into();
         let s = s.sanitize();
-        assert_eq!(s.appearance.bg, "#f6f4ef");
+        assert_eq!(s.appearance.bg, "#f2f2f7");
         assert_eq!(s.appearance.shine, 0.15);
         assert_eq!(s.appearance.radius, 24);
         assert_eq!(s.privacy.level, 2);

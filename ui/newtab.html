@@ -8,7 +8,7 @@ body{background:var(--bg);overflow-x:hidden}
 main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:32px 0;display:flex;flex-direction:column;justify-content:center;gap:22px;animation:rise var(--slow) var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .now{text-align:center}
-.now b{display:block;font:600 3.6rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.now b{display:block;font:700 3.6rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .now span{display:block;margin-top:8px;color:var(--mute);font-size:1.02rem}
 form{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid) var(--ease)}
 form:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
@@ -20,7 +20,7 @@ form .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
 .grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px}
 .fav{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0 6px;border-radius:var(--r2);color:var(--ink);text-decoration:none;transition:background var(--fast)}
 .fav:hover{background:var(--s1)}
-.ico{width:52px;height:52px;border-radius:24%;display:grid;place-items:center;font:600 21px var(--disp);color:var(--ci,var(--gray-i));overflow:hidden;background:var(--c,var(--gray));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c,var(--gray)),black 8%)}
+.ico{width:52px;height:52px;border-radius:24%;display:grid;place-items:center;font:600 21px var(--disp);color:#fff;overflow:hidden;background:color-mix(in oklab,var(--c,var(--gray)) 84%,black)}
 .ico.img{background:#fff;box-shadow:var(--edge)}
 .ico img{width:28px;height:28px}
 .fav span.n{font-size:.8rem;font-weight:500;max-width:76px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -40,30 +40,32 @@ a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filte
 .cal table{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;font-size:.72rem;text-align:center;font-variant-numeric:tabular-nums}
 .cal th{color:var(--faint);font-weight:600;height:18px}
 .cal td{height:20px;font-weight:500}.cal td.o{color:var(--faint)}
-.cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--pink-i);font-weight:700}
-.cal .top b{color:var(--pink-i)}
+.cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700}
+.cal .top b{color:var(--pink);text-transform:uppercase;font-size:var(--t-foot);letter-spacing:.04em}
 .w.wide{grid-column:span 2}
 /* Notes: a sticky note — warm paper, an amber title, nothing else in the way */
-.notes{--paper:#fbf0c4;background:var(--paper);color:#4a3d16;box-shadow:0 0 0 1px #ecdc9c;padding:16px 0 0;overflow:hidden}
-.notes .top{padding:0 16px}.notes .top b{color:#a36d00}.notes .top small{color:#8a6c2a}
-.notes textarea{flex:1;width:100%;margin-top:6px;padding:4px 16px 14px;border:0;background:none;resize:none;color:inherit;font:400 .95rem/1.55 var(--font)}
-.notes textarea::placeholder{color:#a58f55}
+.notes{--paper:#fffbea;background:var(--paper);color:#3d3416;box-shadow:0 0 0 1px #f0e3a8;padding:0;overflow:hidden}
+:root.dark .notes{--paper:#2b2716;color:#f3ecd2;box-shadow:0 0 0 1px #4a4120}
+.notes .top{height:auto;padding:16px 16px 8px;background:var(--yellow);color:#4d3a00}
+.notes .top>*{line-height:26px}.notes .top b{font-size:var(--t-3)}.notes .top small{color:#6b5200}
+.notes textarea{flex:1;width:100%;padding:10px 16px 14px;border:0;background:none;resize:none;color:inherit;font:400 .95rem/1.55 var(--font)}
+.notes textarea::placeholder{color:#b3a46e}
 /* To-do: a checklist with round orange checks */
-.todo .top b{color:var(--orange-i)}.todo .top small{color:var(--mute)}
+.todo .top b{color:var(--orange);font-size:var(--t-3)}.todo .top small{color:var(--orange);font:700 var(--t-2) var(--disp);opacity:1}
 .todo ul{list-style:none;padding:0;margin:6px 0 0;flex:1;overflow-y:auto;scrollbar-width:thin}
 .todo li{display:flex;align-items:center;gap:9px;min-height:28px;font-size:.9rem}
-.todo li .ck{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--orange-i);display:grid;place-items:center}
-.todo li.done .ck{background:var(--orange);box-shadow:inset 0 0 0 1.5px var(--orange-i)}
-.todo li.done .ck::after{content:"";width:8px;height:5px;border:solid var(--orange-i);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.todo li .ck{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint);display:grid;place-items:center}
+.todo li.done .ck{background:var(--orange);box-shadow:none}
+.todo li.done .ck::after{content:"";width:8px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
 .todo li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .todo li.done span{color:var(--faint);text-decoration:line-through}
 .todo li .del{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mute);opacity:0}.todo li:hover .del{opacity:1}.todo li .del:hover{background:var(--s2)}
 .todo li .del svg{width:10px;height:10px}
 .todo input{margin-top:6px;height:32px;padding:0 10px;border:0;border-radius:var(--r1);background:var(--s1);box-shadow:var(--edge);font-size:.88rem;color:var(--ink)}
-.todo input:focus{box-shadow:0 0 0 1.5px var(--orange-i)}
+.todo input:focus{box-shadow:0 0 0 1.5px var(--orange)}
 .todo .none{color:var(--faint);font-size:.88rem;margin:8px 0 0}
-.prot{background:var(--teal);color:var(--teal-i);box-shadow:0 0 0 1px color-mix(in oklab,var(--teal),var(--teal-i) 18%)}
-.ai{background:var(--purple);color:var(--purple-i);box-shadow:0 0 0 1px color-mix(in oklab,var(--purple),var(--purple-i) 18%)}
+.prot{background:color-mix(in oklab,var(--teal) 72%,black);color:#fff;box-shadow:none}
+.ai{background:color-mix(in oklab,var(--purple) 82%,black);color:#fff;box-shadow:none}
 @media (max-width:640px){.wg{grid-template-columns:minmax(0,1fr)}.w.wide{grid-column:auto}.w{height:auto;min-height:150px}.now b{font-size:3.4rem}}
 dialog{margin:auto;border:0;padding:24px;border-radius:calc(var(--r3) + 8px);width:min(360px,90vw);background:var(--sheen),var(--card);color:var(--ink);box-shadow:var(--edge),0 30px 80px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:color-mix(in oklab,var(--bg) 50%,transparent);backdrop-filter:blur(8px)}
@@ -88,7 +90,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const NAMES={duckduckgo:'DuckDuckGo',ddglite:'DuckDuckGo Lite',startpage:'Startpage',brave:'Brave Search',google:'Google',bing:'Bing',custom:'Custom search'};
 let S,INFO={};
 // signal colors (red, yellow, green, blue) are left out so favorites never look like a warning or a reminder
-const COLORS=['indigo','purple','pink','orange','teal','gray'];
+const COLORS=['indigo','purple','orange','teal','brown','gray'];
 const tint=n=>COLORS[[...n].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%COLORS.length];
 const LEVEL=['Off','Standard','Aggressive'],COOK=['Banners shown','Banners hidden','Banners rejected'],PROVN={claude:'Claude',chatgpt:'ChatGPT',codex:'Codex',custom:'your assistant'};
 function calHtml(d){
@@ -104,7 +106,7 @@ function tickNow(){
 }
 function paintTodos(){
   const t=S.todos,left=t.filter(x=>!x.done).length;
-  $('#tdn').textContent=t.length?`${left} left`:'';
+  $('#tdn').textContent=t.length?String(left):'';$('#tdn').title=`${left} left`;
   $('#tdl').innerHTML=t.length?t.map((x,i)=>[x,i]).sort((a,b)=>a[0].done-b[0].done).map(([x,i])=>`<li class="${x.done?'done':''}"><button class="ck" data-ck="${i}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}"></button><span title="${esc(x.text)}">${esc(x.text)}</span><button class="del" data-del="${i}" aria-label="Delete ${esc(x.text)}"><svg><use href="#x"/></svg></button></li>`).join(''):'<p class="none">Nothing to do. Add something below.</p>';
 }
 function paintWidgets(){

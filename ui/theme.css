@@ -9,51 +9,52 @@
 @font-face{font-family:CxSerif;font-weight:500;font-display:block;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 
 :root{
-  --u-bg:#f6f4ef;--u-ink:#2b2e35;--u-accent:#8fb3ea;--u-acc-ink:#1d2433;--u-shine:.15;--u-glow:0;--u-r:12px;--u-scale:1;--u-motion:1;
+  --u-bg:#f2f2f7;--u-ink:#1d1d1f;--u-accent:#007aff;--u-acc-ink:#fff;--u-shine:.15;--u-glow:0;--u-r:12px;--u-scale:1;--u-motion:1;
   --u-font:CxInter;--u-disp:CxInter;
+  /* Apple's layering: grouped background, then white (or raised dark) content cards, then fills */
   --bg:var(--u-bg);
-  --s1:color-mix(in oklab,var(--u-bg),var(--u-ink) 4%);
-  --s2:color-mix(in oklab,var(--u-bg),var(--u-ink) 8%);
-  --s3:color-mix(in oklab,var(--u-bg),var(--u-ink) 13%);
-  --card:color-mix(in oklab,var(--u-bg),white 70%);
+  --card:#fff;
+  --s1:color-mix(in oklab,var(--u-ink) 5%,transparent);
+  --s2:color-mix(in oklab,var(--u-ink) 9%,transparent);
+  --s3:color-mix(in oklab,var(--u-ink) 15%,transparent);
   --ink:var(--u-ink);
-  --mute:color-mix(in oklab,var(--u-ink),var(--u-bg) 38%);
-  --faint:color-mix(in oklab,var(--u-ink),var(--u-bg) 60%);
-  /* one-toned outlines: a single quiet line color for every edge */
-  --line:color-mix(in oklab,var(--u-ink) 12%,transparent);
+  --mute:color-mix(in oklab,var(--u-ink) 60%,var(--card));     /* secondary label */
+  --faint:color-mix(in oklab,var(--u-ink) 38%,var(--card));    /* tertiary label */
+  --line:color-mix(in oklab,var(--u-ink) 11%,transparent);     /* separator */
   --line2:color-mix(in oklab,var(--u-ink) 20%,transparent);
   --acc:var(--u-accent);--acc-ink:var(--u-acc-ink);
-  --acc-soft:color-mix(in oklab,var(--u-accent) 30%,transparent);
-  /* pastel signal colors; each has a deeper "-i" ink for text and icons on top of it.
-     yellow = reminder, red = warning, green = notification, blue = new unopened tab */
-  --yellow:#f3d67e;--yellow-i:#6b5000;
-  --red:#f2a5a2;--red-i:#7d1f1b;
-  --green:#a9d9b1;--green-i:#1f5a2c;
-  --blue:#a8c7f0;--blue-i:#1d4579;
-  --purple:#c9bbf0;--purple-i:#45318a;
-  --orange:#f5c39d;--orange-i:#7a3c0c;
-  --teal:#a6d8d3;--teal-i:#155550;
-  --pink:#f0b9cc;--pink-i:#7b2343;
-  --indigo:#b9c0ef;--indigo-i:#2d367f;
-  --gray:#cfd1d6;--gray-i:#383b42;
-  /* kept for components shared with earlier styles: solid surfaces now, no blur */
+  --acc-soft:color-mix(in oklab,var(--u-accent) 22%,transparent);
+  /* Apple system colors (light). The four signals: yellow = reminder, red = warning, green = notification, blue = new tab.
+     --X-i is the same hue deepened for text on a tinted background. */
+  --red:#ff3b30;--orange:#ff9500;--yellow:#ffcc00;--green:#34c759;--mint:#00c7be;--teal:#30b0c7;--cyan:#32ade6;
+  --blue:#007aff;--indigo:#5856d6;--purple:#af52de;--pink:#ff2d55;--brown:#a2845e;--gray:#8e8e93;
+  --red-i:#d70015;--orange-i:#c93400;--yellow-i:#a05a00;--green-i:#248a3d;--mint-i:#0c817b;--teal-i:#008299;--cyan-i:#0071a4;
+  --blue-i:#0040dd;--indigo-i:#3634a3;--purple-i:#8944ab;--pink-i:#d30f45;--brown-i:#7f6545;--gray-i:#636366;
   --glass:var(--s1);--glass2:var(--s2);--frost:none;
   --hi:color-mix(in oklab,white calc(var(--u-shine) * 40%),transparent);
   --sheen:linear-gradient(180deg,color-mix(in oklab,white calc(var(--u-shine) * 14%),transparent),transparent 60%);
   --edge:0 0 0 1px var(--line);
-  --lift:0 1px 2px color-mix(in oklab,var(--u-ink) 5%,transparent);
+  --lift:0 1px 2px rgba(0,0,0,.05),0 1px 1px rgba(0,0,0,.03);
   --glow:var(--edge),var(--lift),0 0 calc(var(--u-glow) * 36px) color-mix(in oklab,var(--u-accent) calc(var(--u-glow) * 30%),transparent);
   --wall:var(--u-bg);
-  --r1:calc(var(--u-r) * .7);--r2:var(--u-r);--r3:calc(var(--u-r) * 1.33);
+  /* concentric corners: an inner shape's radius is the outer radius minus the padding between them */
+  --r1:calc(var(--u-r) * .67);--r2:var(--u-r);--r3:calc(var(--u-r) * 1.5);
+  /* type scale after Apple's text styles, from a 14px body */
+  --t-large:1.86rem;--t-1:1.57rem;--t-2:1.21rem;--t-3:1.07rem;--t-call:.93rem;--t-sub:.86rem;--t-foot:.79rem;--t-cap:.72rem;
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.2,.5,1);
   --fast:calc(120ms * var(--u-motion));--mid:calc(200ms * var(--u-motion));--slow:calc(340ms * var(--u-motion));
   --font:var(--u-font),-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",system-ui,sans-serif;--disp:var(--u-disp),var(--font);--mono:CxMono,ui-monospace,monospace;
   color-scheme:light;
 }
-:root.dark{color-scheme:dark;--card:color-mix(in oklab,var(--u-bg),var(--u-ink) 6%);--line:color-mix(in oklab,var(--u-ink) 13%,transparent);--line2:color-mix(in oklab,var(--u-ink) 22%,transparent);--lift:none}
+:root.dark{color-scheme:dark;--card:color-mix(in oklab,var(--u-bg),white 9%);--line:color-mix(in oklab,var(--u-ink) 14%,transparent);--line2:color-mix(in oklab,var(--u-ink) 24%,transparent);--lift:none;
+  /* Apple system colors (dark) */
+  --red:#ff453a;--orange:#ff9f0a;--yellow:#ffd60a;--green:#30d158;--mint:#63e6e2;--teal:#40c8e0;--cyan:#64d2ff;
+  --blue:#0a84ff;--indigo:#5e5ce6;--purple:#bf5af2;--pink:#ff375f;--brown:#ac8e68;--gray:#8e8e93;
+  --red-i:#ff6961;--orange-i:#ffb340;--yellow-i:#ffd426;--green-i:#30db5b;--mint-i:#66d4cf;--teal-i:#5de6ff;--cyan-i:#70d7ff;
+  --blue-i:#409cff;--indigo-i:#7d7aff;--purple-i:#da8fff;--pink-i:#ff6482;--brown-i:#b59469;--gray-i:#aeaeb2}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 html{font-size:calc(14px * var(--u-scale))}
-body{font:400 1rem/1.45 var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+body{font:400 1rem/1.43 var(--font);letter-spacing:-.006em;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
 button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer;padding:0}
 :focus{outline:none}
@@ -62,12 +63,12 @@ input:not([type=range]):not([type=color]):focus-visible,select:focus-visible,tex
 ::selection{background:var(--acc-soft)}
 svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* buttons: pastel filled, outlined, plain text */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:2.6rem;padding:0 1.2rem;border-radius:var(--r1);background:var(--acc);color:var(--acc-ink);font-weight:600;box-shadow:0 0 0 1px color-mix(in oklab,var(--acc),var(--u-ink) 12%);transition:filter var(--fast),transform var(--fast) var(--ease)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:2.6rem;padding:0 1.2rem;border-radius:var(--r1);background:var(--acc);color:var(--acc-ink);font-weight:600;box-shadow:none;transition:filter var(--fast),transform var(--fast) var(--ease)}
 .btn:hover{filter:brightness(.97) saturate(1.1)}.btn:active{transform:scale(.98)}
-.btn.ghost{background:var(--card);color:var(--ink);box-shadow:var(--edge)}
-.btn.ghost:hover{background:var(--s1);filter:none}
-.btn.link{background:none;box-shadow:none;color:var(--ink);font-weight:500;height:2.2rem;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
-.btn.danger{background:var(--red);color:var(--red-i);box-shadow:0 0 0 1px color-mix(in oklab,var(--red),var(--red-i) 20%)}
+.btn.ghost{background:var(--s2);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{background:var(--s3);filter:none}
+.btn.link{background:none;box-shadow:none;color:var(--acc);font-weight:500;height:2.2rem}
+.btn.danger{background:var(--red);color:#fff;box-shadow:none}
 .btn.wide{width:100%}
 .btn:disabled{opacity:.45;pointer-events:none}
 /* switch: accent when on (green is kept for notifications) */
@@ -75,19 +76,20 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .tog::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line2);transition:transform var(--mid) var(--spring)}
 .tog.on,.on>.tog{background:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc),var(--u-ink) 22%)}.tog.on::after,.on>.tog::after{transform:translateX(18px);box-shadow:0 0 0 1px color-mix(in oklab,var(--acc),var(--u-ink) 30%)}
 /* segmented control */
-.seg{display:inline-flex;padding:2px;border-radius:var(--r1);background:var(--s1);box-shadow:var(--edge)}
+.seg{display:inline-flex;padding:2px;border-radius:var(--r1);background:var(--s2)}
 .seg button{height:30px;padding:0 13px;border-radius:calc(var(--r1) - 2px);font-size:.88rem;font-weight:500;color:var(--mute);transition:background var(--mid) var(--ease),color var(--mid)}
 .seg button:hover{color:var(--ink)}
-.seg button.on{background:var(--acc);color:var(--acc-ink)}
+.seg button.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 .5px var(--line2),0 1px 2px rgba(0,0,0,.12)}
+:root.dark .seg button.on{background:color-mix(in oklab,var(--u-ink) 22%,transparent)}
 /* slider: --p is the filled fraction, written by script */
 input[type=range]{-webkit-appearance:none;appearance:none;height:6px;border-radius:3px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line);
   background:linear-gradient(90deg,var(--acc) 0 calc(var(--p,.5)*100%),var(--s2) calc(var(--p,.5)*100%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line2);transition:transform var(--fast) var(--spring)}
 input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
 /* pastel icon tile with a deeper glyph of the same hue */
-.tile{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex:none;background:var(--c,var(--gray));color:var(--ci,var(--gray-i));box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--c,var(--gray)),black 8%)}
-.tile svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tile{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;flex:none;background:color-mix(in oklab,var(--c,var(--gray)) 86%,black);color:#fff}
+.tile svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* color legend chip, used wherever a signal color is explained */
-.sig{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:.78rem;font-weight:600;background:var(--c);color:var(--ci)}
+.sig{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;font-size:var(--t-foot);font-weight:600;background:color-mix(in oklab,var(--c) 16%,transparent);color:var(--ci)}
 @media (prefers-reduced-motion:reduce){:root{--u-motion:0}}
 :root.still *{animation:none!important;transition:none!important}
