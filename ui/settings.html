@@ -9,7 +9,7 @@ nav h1{font:700 1.55rem var(--disp);letter-spacing:-.025em;margin:6px 0 12px 8px
 nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;border-radius:calc(var(--r1) + 2px);color:var(--ink);text-decoration:none;font-weight:500;transition:background var(--fast)}
 nav a .tile{width:26px;height:26px;border-radius:7px}nav a .tile svg{width:15px;height:15px}
 nav a:hover{background:color-mix(in oklab,var(--u-ink) 6%,transparent)}
-nav a.on{background:var(--acc);color:var(--acc-ink)}
+nav a.on{background:var(--card);box-shadow:var(--edge);font-weight:600}
 section{display:none;animation:rise var(--mid) var(--ease) both}section.on{display:block}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}}
 .head{display:flex;flex-direction:column;align-items:center;text-align:center;padding:26px 24px 22px;border-radius:var(--r3);background:var(--sheen),var(--card);box-shadow:var(--edge),var(--lift)}
@@ -54,6 +54,10 @@ textarea{width:100%;height:150px;padding:12px;border-radius:var(--r1);border:0;b
 .preview .pv-tab.on{background:var(--glass2);box-shadow:var(--edge)}
 .preview .pv-bar{position:absolute;left:calc(24% + 70px);right:60px;top:8px;height:16px;border-radius:999px;background:var(--sheen),var(--glass);box-shadow:var(--edge)}
 .preview .pv-card{position:absolute;left:calc(24% + 12px);right:6px;top:32px;bottom:6px;border-radius:calc(var(--r3)*.6);background:var(--card);box-shadow:var(--glow)}
+.legend{display:grid;gap:0}
+.legend .row{gap:12px}.legend .sig{min-width:96px;justify-content:center}
+code.cmd{display:block;font:.8rem/1.5 var(--mono);padding:10px 12px;border-radius:var(--r1);background:var(--s1);box-shadow:var(--edge);white-space:pre-wrap;word-break:break-all;user-select:all;-webkit-user-select:all}
+.cmdrow{display:flex;gap:8px;align-items:flex-start;padding:0 16px 12px}.cmdrow code{flex:1}
 .preview .pv-card::after{content:"";position:absolute;left:16px;top:16px;width:72px;height:22px;border-radius:999px;background:var(--acc)}
 </style></head>
 <body>
@@ -74,8 +78,8 @@ textarea{width:100%;height:150px;padding:12px;border-radius:var(--r1);border:0;b
 'use strict';
 const $=s=>document.querySelector(s),send=o=>window.ipc.postMessage(JSON.stringify(o));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TILE={look:'blue',layout:'indigo',search:'teal',privacy:'blue',ai:'purple',keys:'gray',about:'gray'};
-const tile=k=>`<span class="tile" style="--c:var(--${TILE[k]})"><svg><use href="#s-${k}"/></svg></span>`;
+const TILE={look:'pink',layout:'indigo',search:'orange',privacy:'teal',ai:'purple',keys:'gray',about:'gray'};
+const tile=k=>`<span class="tile" style="--c:var(--${TILE[k]});--ci:var(--${TILE[k]}-i)"><svg><use href="#s-${k}"/></svg></span>`;
 let S,INFO={},tab=location.hash.slice(1)||'look',saveT=0;
 const get=p=>p.split('.').reduce((o,k)=>o[k],S);
 const set=(p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((o,x)=>o[x],S)[l]=v};
@@ -95,20 +99,28 @@ const SECTIONS={
   <h3>Materials</h3><div class="group">${range('appearance.shine','Mirror shine','Highlights on surfaces and edges',0,1,.05,pct)}${range('appearance.glow','Soft glow','Light around frames, buttons and focus',0,1,.05,pct)}${range('appearance.radius','Corner roundness','',4,24,1,px)}</div>
   <h3>Type</h3><div class="group">${select('appearance.font','Font','',[['inter','Inter'],['tight','Inter Tight'],['serif','Inter with serif headings'],['mono','IBM Plex Mono'],['system','System font']])}${range('appearance.scale','Interface size','',.85,1.25,.05,mult)}</div>`],
  layout:['Layout and motion',()=>`<div class="head">${tile(tab)}<h2>Layout and motion</h2><p class="lead">How the window is arranged and how it moves.</p></div>
-  <div class="group">${toggle('appearance.side_open','Expanded sidebar','Off shows a slim rail of site icons (Ctrl+B)')}${range('appearance.side_width','Sidebar width','',200,360,4,px)}${range('appearance.frame','Frame spacing','Gap around the page',4,16,1,px)}${toggle('appearance.compact','Compact toolbar','A shorter top bar')}</div>
+  <h3>Tabs</h3><div class="group">${seg('appearance.tabs','Tab position','Sidebar on the left, or classic tabs across the top',[['side','Sidebar'],['top','Classic']])}</div>
+  <h3>Sidebar</h3><div class="group">${toggle('appearance.side_open','Expanded sidebar','Off shows a slim rail of site icons (Ctrl+B)')}${range('appearance.side_width','Sidebar width','',200,360,4,px)}${range('appearance.frame','Frame spacing','Gap around the page',4,16,1,px)}${toggle('appearance.compact','Compact toolbar','A shorter top bar')}</div>
   <h3>Address bar</h3><div class="group">${toggle('appearance.full_url','Show full address','Off shows only the site name')}${toggle('appearance.favicons','Show site icons','Icons are loaded from DuckDuckGo’s icon service')}</div>
+  <h3>What the colors mean</h3><div class="group legend">${[['yellow','Reminder','A reminder you set with the bell is due'],['red','Warning','The page is not secure (no HTTPS)'],['green','Notification','A site sent you a notification'],['blue','New tab','Opened in the background, not looked at yet']].map(([c,n,d])=>`<div class="row"><span class="sig" style="--c:var(--${c});--ci:var(--${c}-i)">${n}</span><div class="lbl"><small style="margin:0">${d}</small></div></div>`).join('')}</div>
+  <p class="note">The color shows on the tab and as a frame along the top of the page. Ctrl-click or middle-click a link to open it as a blue tab.</p>
   <h3>Motion</h3><div class="group">${range('appearance.motion','Animation speed','Lower is faster',.5,2,.05,mult)}${toggle('appearance.reduce_motion','Reduce motion','Turns animations off')}</div>`],
  search:['Search and startup',()=>`<div class="head">${tile(tab)}<h2>Search and startup</h2><p class="lead">What happens when you type and when Crowex opens.</p></div>
   <div class="group">${select('search.engine','Search engine','',[['duckduckgo','DuckDuckGo'],['ddglite','DuckDuckGo Lite'],['startpage','Startpage'],['brave','Brave Search'],['google','Google'],['bing','Bing'],['custom','Custom']])}${S.search.engine==='custom'?text('search.custom','Custom search address','Use {q} where the search words go','https://example.com/search?q={q}'):''}</div>
   <h3>On startup</h3><div class="group">${seg('startup.mode','Open with','',[['newtab','New tab'],['restore','Last session'],['home','Home page']])}${S.startup.mode==='home'?text('startup.home','Home page','','https://'):''}</div>
   <h3>New tab</h3><div class="group">${toggle('startup.widgets','Widgets','Clock, calendar, protection and AI on the new tab page')}</div>`],
  privacy:['Privacy and protection',()=>`<div class="head">${tile(tab)}<h2>Privacy and protection</h2><p class="lead">${(INFO.domains||0).toLocaleString()} blocked domains and ${(INFO.cosmetic||0).toLocaleString()} ad-box rules are built in.</p></div>
-  <div class="group">${seg('privacy.level','Ad and tracker blocking','Aggressive also blocks first-party trackers',[[0,'Off'],[1,'Standard'],[2,'Aggressive']])}${toggle('privacy.cosmetic','Hide empty ad boxes','Removes the gaps ads leave behind')}${toggle('privacy.youtube','Skip video ads','Skips and hides ads on YouTube')}${seg('privacy.cookies','Cookie banners','',[[0,'Show'],[1,'Hide'],[2,'Reject']])}${toggle('privacy.gpc','Global Privacy Control','Tells sites not to sell or share your data')}${toggle('privacy.https_first','HTTPS first','Typed addresses open securely')}</div>
+  <div class="group">${seg('privacy.level','Ad and tracker blocking','Aggressive also blocks first-party trackers',[[0,'Off'],[1,'Standard'],[2,'Aggressive']])}${toggle('privacy.cosmetic','Hide empty ad boxes','Removes the gaps ads leave behind')}${toggle('privacy.youtube','Skip video ads','Skips and hides ads on YouTube')}${seg('privacy.cookies','Cookie banners','',[[0,'Show'],[1,'Hide'],[2,'Reject']])}${toggle('privacy.gpc','Global Privacy Control','Tells sites not to sell or share your data')}${toggle('privacy.https_first','HTTPS first','Typed addresses open securely')}${toggle('privacy.notifications','Site notifications','Shown as a green tab and a message inside Crowex')}</div>
   <h3>Sites with protection off</h3><div class="group">${S.privacy.allow.length?`<div class="chips">${S.privacy.allow.map((h,i)=>`<span class="chip">${esc(h)}<button data-unallow="${i}" aria-label="Turn protection back on for ${esc(h)}"><svg class="i" style="width:12px;height:12px"><path d="M7 7l10 10M17 7 7 17"/></svg></button></span>`).join('')}</div>`:'<div class="empty">None. Use the shield in the toolbar to make an exception.</div>'}</div>
   <h3>Browsing data</h3><div class="group"><div class="row"><div class="lbl"><b>Clear browsing data</b><small>Cookies, cache, history and sign-ins for every site</small></div><button class="btn ghost" data-act="clearData">Clear now</button></div></div>
   <p class="note">Changes apply to pages you open next. Block lists: StevenBlack hosts (MIT) and EasyList / EasyPrivacy (CC BY-SA 3.0).</p>`],
- ai:['AI panel',()=>`<div class="head">${tile(tab)}<h2>AI panel</h2><p class="lead">A side panel for Claude, ChatGPT or Codex, next to any page. Open it with Ctrl+Shift+A.</p></div>
+ ai:['AI and Claude',()=>`<div class="head">${tile(tab)}<h2>AI and Claude</h2><p class="lead">A side panel for Claude, ChatGPT or Codex, next to any page. Open it with Ctrl+Shift+A.</p></div>
   <div class="group">${seg('ai.provider','Assistant','',[['claude','Claude'],['chatgpt','ChatGPT'],['codex','Codex'],['custom','Custom']])}${S.ai.provider==='custom'?text('ai.custom','Custom address','Any web chat app','https://'):''}${range('ai.width','Panel width','',320,640,10,px)}</div>
+  <h3>Let Claude use Crowex</h3><div class="group">${toggle('agent.enabled','Claude control','Claude Code or Claude Desktop can open tabs, read pages, click and type here')}
+  ${S.agent.enabled&&S.agent.key?`<div class="row"><div class="lbl"><b>Add Crowex to Claude Code</b><small>Run this once in a terminal</small></div><button class="btn ghost" data-copy="cc">Copy</button></div><div class="cmdrow"><code class="cmd" id="cc">claude mcp add --transport http crowex http://127.0.0.1:${S.agent.port}/mcp --header "Authorization: Bearer ${esc(S.agent.key)}"</code></div>
+  <div class="row"><div class="lbl"><b>Add Crowex to Claude Desktop</b><small>Paste into mcpServers in claude_desktop_config.json (needs Node.js)</small></div><button class="btn ghost" data-copy="cd">Copy</button></div><div class="cmdrow"><code class="cmd" id="cd">"crowex": {"command": "npx", "args": ["-y", "mcp-remote", "http://127.0.0.1:${S.agent.port}/mcp", "--header", "Authorization: Bearer ${esc(S.agent.key)}"]}</code></div>
+  <div class="row"><div class="lbl"><b>Key</b><small>Anyone with the key on this computer can control Crowex. A new key locks out old setups.</small></div><button class="btn ghost" data-act="newKey">New key</button></div>`:''}</div>
+  <p class="note">Only programs on this computer can connect, on port ${S.agent.port}. A purple “Claude is using Crowex” sign shows while it works, with a Stop button. Claude can’t open Crowex’s own pages or settings.</p>
   <p class="note">The send button puts the page title, its address and any text you selected into the chat box. Nothing is sent until you press send in the chat.</p>`],
  keys:['Keyboard',()=>`<div class="head">${tile(tab)}<h2>Keyboard</h2><p class="lead">Shortcuts work everywhere, including inside pages.</p></div><div class="group">${[['Ctrl T','New tab'],['Ctrl W','Close tab'],['Ctrl Shift T','Reopen closed tab'],['Ctrl L','Address bar'],['Ctrl R or F5','Reload'],['Ctrl Tab','Next tab'],['Ctrl Shift Tab','Previous tab'],['Ctrl 1 to 9','Go to tab'],['Alt ← / Alt →','Back / forward'],['Ctrl F','Find on page'],['Ctrl + / − / 0','Zoom in, out, reset'],['Ctrl D','Add page to favorites'],['Ctrl B','Toggle sidebar'],['Ctrl Shift A','AI panel'],['Ctrl ,','Settings'],['F12','Developer tools (when on)']].map(([k,d])=>`<div class="row"><div class="lbl"><b>${d}</b></div>${k.split(' or ').map(x=>`<kbd>${x}</kbd>`).join(' ')}</div>`).join('')}</div>
   <h3>Developers</h3><div class="group">${toggle('devtools','Developer tools','F12 or Ctrl+Shift+I opens the inspector')}</div>`],
@@ -122,12 +134,14 @@ window.cxSettings=s=>{S=s;cxApply(s);if(!document.activeElement||!document.activ
 Promise.all([fetch('settings.json').then(r=>r.json()),fetch('info.json').then(r=>r.json())]).then(([s,i])=>{INFO=i;S=s;cxApply(s);paintNav();paint()});
 addEventListener('hashchange',()=>{tab=location.hash.slice(1)||'look';if(!SECTIONS[tab])tab='look';paintNav();window.scrollTo(0,0);paint()});
 document.addEventListener('click',e=>{
+  const c=e.target.closest('[data-copy]');if(c){const txt=document.getElementById(c.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='Copied'},()=>{getSelection().selectAllChildren(document.getElementById(c.dataset.copy));c.textContent='Press Ctrl+C'});setTimeout(()=>c.textContent='Copy',1800);return}
   const t=e.target.closest('[data-t],[data-preset],[data-seg],[data-unallow],[data-act]');if(!t)return;const d=t.dataset;
   if(d.t){set(d.t,!get(d.t));cxApply(S);paint();save()}
   if(d.preset){const p=CX_PRESETS[d.preset];Object.assign(S.appearance,{preset:d.preset,bg:p.bg,ink:p.ink,accent:p.accent});cxApply(S);paint();save()}
   if(d.seg){const cur=get(d.seg);set(d.seg,typeof cur==='number'?+d.val:d.val);paint();save()}
   if(d.unallow){S.privacy.allow.splice(+d.unallow,1);paint();save()}
   if(d.act==='clearData')send({c:'clearData'});
+  if(d.act==='newKey'){S.agent.key='';save()}
   if(d.act==='reset')send({c:'resetSettings'});
   if(d.act==='import'){try{const v=JSON.parse($('#ie').value);send({c:'saveSettings',settings:v})}catch{$('#ie').style.boxShadow='0 0 0 1.5px #e5484d'}}
 });

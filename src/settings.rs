@@ -22,14 +22,16 @@ pub struct Appearance {
     pub side_width: u32,
     pub side_open: bool,
     pub frame: u32,
+    /// "side" for the tab sidebar, "top" for a classic tab strip
+    pub tabs: String,
 }
 impl Default for Appearance {
     fn default() -> Self {
         Self {
-            preset: "liquid".into(), bg: "#161b26".into(), ink: "#f2f4f8".into(), accent: "#0a84ff".into(),
-            shine: 0.55, glow: 0.5, radius: 16, font: "inter".into(), scale: 1.0, motion: 1.0,
+            preset: "paper".into(), bg: "#f6f4ef".into(), ink: "#2b2e35".into(), accent: "#8fb3ea".into(),
+            shine: 0.15, glow: 0.0, radius: 12, font: "inter".into(), scale: 1.0, motion: 1.0,
             reduce_motion: false, favicons: true, full_url: false, compact: false, side_width: 248,
-            side_open: true, frame: 8,
+            side_open: true, frame: 8, tabs: "side".into(),
         }
     }
 }
@@ -54,15 +56,22 @@ pub struct Privacy {
     pub youtube: bool,
     pub https_first: bool,
     pub allow: Vec<String>,
+    /// let sites show notifications (as a green tab and a message)
+    pub notifications: bool,
 }
 impl Default for Privacy {
-    fn default() -> Self { Self { level: 2, cosmetic: true, cookies: 2, gpc: true, youtube: true, https_first: true, allow: vec![] } }
+    fn default() -> Self { Self { level: 2, cosmetic: true, cookies: 2, gpc: true, youtube: true, https_first: true, allow: vec![], notifications: true } }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 #[serde(default)]
 pub struct Ai { pub provider: String, pub custom: String, pub width: u32 }
 impl Default for Ai { fn default() -> Self { Self { provider: "claude".into(), custom: String::new(), width: 420 } } }
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+#[serde(default)]
+pub struct Agent { pub enabled: bool, pub port: u16, pub key: String }
+impl Default for Agent { fn default() -> Self { Self { enabled: false, port: 47615, key: String::new() } } }
 
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Fav { pub name: String, pub url: String }
@@ -76,6 +85,7 @@ pub struct Settings {
     pub startup: Startup,
     pub privacy: Privacy,
     pub ai: Ai,
+    pub agent: Agent,
     pub favorites: Vec<Fav>,
     pub devtools: bool,
 }
@@ -89,6 +99,7 @@ impl Default for Settings {
             startup: Startup::default(),
             privacy: Privacy::default(),
             ai: Ai::default(),
+            agent: Agent::default(),
             favorites: vec![f("DuckDuckGo", "https://duckduckgo.com"), f("Claude", "https://claude.ai"), f("ChatGPT", "https://chatgpt.com"), f("GitHub", "https://github.com"), f("Wikipedia", "https://wikipedia.org"), f("YouTube", "https://youtube.com")],
             devtools: false,
         }
@@ -121,6 +132,7 @@ impl Settings {
         a.motion = if a.motion.is_finite() { a.motion.clamp(0.5, 2.0) } else { 1.0 };
         a.side_width = a.side_width.clamp(200, 360);
         a.frame = a.frame.clamp(4, 16);
+        one_of(&mut a.tabs, &["side", "top"], "side");
         one_of(&mut self.search.engine, &["duckduckgo", "ddglite", "startpage", "brave", "google", "bing", "custom"], "duckduckgo");
         web_url(&mut self.search.custom);
         if self.search.engine == "custom" && !self.search.custom.contains("{q}") { self.search.engine = "duckduckgo".into() }
@@ -137,6 +149,8 @@ impl Settings {
         web_url(&mut self.ai.custom);
         if self.ai.provider == "custom" && self.ai.custom.is_empty() { self.ai.provider = "claude".into() }
         self.ai.width = self.ai.width.clamp(320, 640);
+        self.agent.port = self.agent.port.max(1024);
+        if self.agent.key.len() > 64 || !self.agent.key.chars().all(|c| c.is_ascii_hexdigit()) { self.agent.key.clear() }
         self.favorites.truncate(24);
         for f in &mut self.favorites { cap(&mut f.name, 40); cap(&mut f.url, 400) }
         self.favorites.retain(|f| !f.name.trim().is_empty() && !f.url.trim().is_empty());
@@ -169,12 +183,16 @@ mod tests {
         s.privacy.allow = vec!["ok.com".into(), "<script>".into()];
         s.search.engine = "custom".into();
         s.search.custom = "javascript:alert(1)".into();
+        s.appearance.tabs = "diagonal".into();
+        s.agent.key = "\"; rm".into();
         let s = s.sanitize();
-        assert_eq!(s.appearance.bg, "#161b26");
-        assert_eq!(s.appearance.shine, 0.55);
+        assert_eq!(s.appearance.bg, "#f6f4ef");
+        assert_eq!(s.appearance.shine, 0.15);
         assert_eq!(s.appearance.radius, 24);
         assert_eq!(s.privacy.level, 2);
         assert_eq!(s.privacy.allow, vec!["ok.com".to_string()]);
         assert_eq!(s.search.engine, "duckduckgo");
+        assert_eq!(s.appearance.tabs, "side");
+        assert!(s.agent.key.is_empty());
     }
 }

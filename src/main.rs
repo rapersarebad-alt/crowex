@@ -1,6 +1,7 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
 //! Crowex: a calm, private browser. One native window; the toolbar, sidebar and setup screens are
 //! a web view ("chrome"), and every tab and the AI panel are native child web views laid over it.
+mod agent;
 mod blocker;
 mod install;
 mod settings;
@@ -43,12 +44,21 @@ pub enum Ev {
     PageInfo(String),
     #[allow(dead_code)]
     FilterReady,
+    Agent(agent::Call),
+    AgentError(String),
 }
 
 #[derive(PartialEq, Clone, Copy)]
 enum Mode { Browse, Onboard, Install, Uninstall }
 
-struct Tab { id: u64, view: WebView, title: String, url: String, loading: bool, blocked: u32, zoom: f64, allowed: bool }
+/// Tab colors: red = not secure, yellow = reminder due, green = site notification, blue = opened in the background and not seen yet.
+struct Tab {
+    id: u64, view: WebView, title: String, url: String, loading: bool, blocked: u32, zoom: f64, allowed: bool,
+    fresh: bool, notify: Option<Instant>, remind: Option<Instant>, due: bool,
+}
+
+/// An agent call waiting for a tab to finish loading.
+enum Waiter { Reply(agent::Reply, String), Read(agent::Reply, usize) }
 
 /// A value moving from `from` to `to` on the same curve as the CSS --ease.
 struct Anim { from: f64, to: f64, t0: Instant, dur: f64 }
@@ -105,6 +115,10 @@ struct App {
     focused: bool,
     ready: bool,
     open_args: Vec<String>,
+    gate: Arc<Mutex<agent::Gate>>,
+    agent_port: Option<u16>,
+    agent_seen: Option<Instant>,
+    waiters: Vec<(u64, Waiter)>,
 }
 
 fn rgba(hex: &str) -> (u8, u8, u8, u8) {
@@ -121,6 +135,8 @@ fn token() -> String {
     h2.write_u64(a ^ std::process::id() as u64);
     format!("{a:016x}{:016x}", h2.finish())
 }
+
+fn is_local(h: &str) -> bool { h == "localhost" || h.ends_with(".localhost") || h.starts_with("127.") || h.starts_with("192.168.") || h.starts_with("10.") || h == "[::1]" }
 
 fn is_internal(u: &str) -> bool { u.starts_with(INTERNAL) || u.starts_with("crowex://") }
 
@@ -222,7 +238,10 @@ impl App {
         (sz.width, sz.height)
     }
     fn bar_h(&self) -> f64 { if self.s.appearance.compact { 44.0 } else { 52.0 } }
-    fn side_target(&self) -> f64 { if self.s.appearance.side_open { self.s.appearance.side_width as f64 } else { RAIL } }
+    fn top_tabs(&self) -> bool { self.s.appearance.tabs == "top" }
+    /// Height of the classic tab strip above the toolbar (0 with the sidebar).
+    fn strip_h(&self) -> f64 { if self.top_tabs() { 40.0 } else { 0.0 } }
+    fn side_target(&self) -> f64 { if self.top_tabs() { 0.0 } else if self.s.appearance.side_open { self.s.appearance.side_width as f64 } else { RAIL } }
     fn panel_target(&self) -> f64 { if self.panel_open { self.s.ai.width as f64 } else { 0.0 } }
     fn dur(&self) -> f64 { if self.s.appearance.reduce_motion { 0.0 } else { 300.0 * self.s.appearance.motion } }
     fn rect(x: f64, y: f64, w: f64, h: f64) -> Rect {
@@ -234,9 +253,10 @@ impl App {
         let (w, h) = self.logical();
         let _ = self.chrome.set_bounds(Self::rect(0.0, 0.0, w, h));
         let m = self.s.appearance.frame as f64;
-        let bar = self.bar_h();
+        let bar = self.strip_h() + self.bar_h();
         let pgap = if self.panel_w > 0.5 { m } else { 0.0 };
-        let content = Self::rect(self.side, bar, w - self.side - m - self.panel_w - pgap, h - bar - m);
+        let left = self.side.max(m);
+        let content = Self::rect(left, bar, w - left - m - self.panel_w - pgap, h - bar - m);
         let browsing = self.mode == Mode::Browse;
         for t in &self.tabs {
             let on = browsing && t.id == self.active;
@@ -245,7 +265,7 @@ impl App {
             #[cfg(windows)]
             if on { win::round(&t.view, self.window.scale_factor(), self.s.appearance.radius as f64) }
             #[cfg(target_os = "linux")]
-            if on { lin::round(&t.view, w - self.side - m - self.panel_w - pgap, h - bar - m, self.s.appearance.radius as f64) }
+            if on { lin::round(&t.view, w - left - m - self.panel_w - pgap, h - bar - m, self.s.appearance.radius as f64) }
         }
         if let Some(p) = &self.panel {
             let vis = browsing && self.panel_w > 1.0;
@@ -286,7 +306,11 @@ impl App {
         let blank = t.url.is_empty() || (internal && name == "newtab");
         let host = if internal { String::new() } else { host_of(&t.url) };
         let disp = if internal { format!("crowex://{name}") } else { t.url.clone() };
-        json!({"id": t.id, "title": if blank { "New tab".to_string() } else if internal { "Settings".to_string() } else { t.title.clone() },
+        let flag = if !internal && t.url.starts_with("http://") && !is_local(&host) { "red" }
+            else if t.due { "yellow" } else if t.notify.is_some() { "green" } else if t.fresh { "blue" } else { "" };
+        let now = Instant::now();
+        json!({"id": t.id, "flag": flag, "remind_in": t.remind.map(|r| r.saturating_duration_since(now).as_secs()),
+            "title": if blank { "New tab".to_string() } else if internal { "Settings".to_string() } else { t.title.clone() },
             "url_display": if blank { String::new() } else { disp }, "host": host,
             "host_display": if internal { format!("crowex://{name}") } else { host.trim_start_matches("www.").to_string() },
             "secure": t.url.starts_with("https://"), "internal": internal, "blank": blank, "loading": t.loading,
@@ -300,7 +324,8 @@ impl App {
             "provider": self.s.ai.provider, "max": self.window.is_maximized(), "focused": self.focused,
             "mode": match self.mode { Mode::Browse => "browse", Mode::Onboard => "onboard", Mode::Install => "install", Mode::Uninstall => "uninstall" },
             "install": self.install, "version": VERSION,
-            "layout": {"side": self.side_target(), "bar": self.bar_h(), "m": self.s.appearance.frame, "panel": self.panel_target(), "dur": self.dur()},
+            "agent": self.agent_seen.is_some(), "tabs_mode": self.s.appearance.tabs,
+            "layout": {"side": self.side_target(), "strip": self.strip_h(), "bar": self.bar_h(), "m": self.s.appearance.frame, "panel": self.panel_target(), "dur": self.dur()},
         });
         let _ = self.chrome.evaluate_script(&format!("cx.state({st})"));
     }
@@ -315,6 +340,10 @@ impl App {
 
     fn toast(&self, text: &str) {
         let _ = self.chrome.evaluate_script(&format!("cx.toast({})", json!(text)));
+    }
+    /// A longer message in one of the signal colors.
+    fn toast_as(&self, text: &str, flag: &str) {
+        let _ = self.chrome.evaluate_script(&format!("cx.toast({},5000,{})", json!(text), json!(flag)));
     }
 
     fn builder<'a>(ctx: &'a mut WebContext, bg: &str, devtools: bool) -> WebViewBuilder<'a> {
@@ -376,7 +405,7 @@ impl App {
         win::attach_blocker(&view, id, self.proxy.clone(), self.shared.clone(), self.blocker.clone());
         #[cfg(target_os = "linux")]
         lin::apply_filter(&view, self.s.privacy.level > 0 && !allowed_here);
-        self.tabs.push(Tab { id, view, title: String::new(), url: target, loading: true, blocked: 0, zoom: 1.0, allowed: allowed_here });
+        self.tabs.push(Tab { id, view, title: String::new(), url: target, loading: true, blocked: 0, zoom: 1.0, allowed: allowed_here, fresh: !focus, notify: None, remind: None, due: false });
         if focus { self.activate(id) } else { self.push_state() }
         self.save_session();
         id
@@ -386,7 +415,10 @@ impl App {
     fn cur(&self) -> Option<&Tab> { self.tabs.iter().find(|t| t.id == self.active) }
 
     fn activate(&mut self, id: u64) {
-        if self.idx(id).is_none() { return }
+        let Some(i) = self.idx(id) else { return };
+        // looking at a tab answers its blue, green and yellow
+        let t = &mut self.tabs[i];
+        t.fresh = false; t.notify = None; t.due = false;
         self.active = id;
         self.layout();
         self.push_state();
@@ -472,9 +504,25 @@ impl App {
         if old.ai.provider != self.s.ai.provider || old.ai.custom != self.s.ai.custom {
             if let Some(p) = &self.panel { let _ = p.load_url(&provider_url(&self.s)); }
         }
+        self.sync_agent();
         self.push_settings();
         self.animate();
         self.push_state();
+    }
+
+    /// Keep the agent server in step with Settings: make a key when it is first turned on, start it once.
+    fn sync_agent(&mut self) {
+        if self.s.agent.enabled && self.s.agent.key.len() < 32 {
+            self.s.agent.key = token();
+            *self.shared.lock().unwrap() = self.s.clone();
+            settings::store(&self.paths.settings, &self.s);
+        }
+        { let mut g = self.gate.lock().unwrap(); g.enabled = self.s.agent.enabled; g.key = self.s.agent.key.clone(); }
+        if self.s.agent.enabled && self.agent_port.is_none() {
+            self.agent_port = Some(self.s.agent.port);
+            agent::serve(self.s.agent.port, self.gate.clone(), self.proxy.clone());
+        }
+        if !self.s.agent.enabled && self.agent_seen.take().is_some() { self.push_state() }
     }
 
     fn open_panel(&mut self, open: bool) {
@@ -582,7 +630,7 @@ impl App {
         if urls.is_empty() { urls.push(String::new()) }
         let focus_last = !args.is_empty();
         let n = urls.len();
-        for (i, u) in urls.iter().enumerate() { self.new_tab(u, false); let _ = i; }
+        for u in &urls { let id = self.new_tab(u, false); if let Some(i) = self.idx(id) { self.tabs[i].fresh = false } }
         let pick = if focus_last { n - 1 } else if self.s.startup.mode == "restore" { sess.active.min(n - 1) } else { 0 };
         let id = self.tabs[pick].id;
         self.activate(id);
@@ -645,6 +693,15 @@ impl App {
             "findClose" => { let _ = self.chrome.evaluate_script("cx.find(false)"); if let Some(t) = self.cur() { let _ = t.view.evaluate_script("getSelection().removeAllRanges()"); let _ = t.view.focus(); } }
             "focusPage" => if let Some(t) = self.cur() { let _ = t.view.focus(); },
             "settingsPage" => self.open_settings(),
+            "remind" => if let (Some(secs), Some(i)) = (v["secs"].as_u64(), self.idx(self.active)) {
+                let secs = secs.clamp(60, 7 * 86400);
+                self.tabs[i].remind = Some(Instant::now() + Duration::from_secs(secs));
+                self.tabs[i].due = false;
+                self.push_state();
+                self.toast(&format!("Reminder set for this tab in {}", if secs < 3600 { format!("{} min", secs / 60) } else { format!("{:.1} h", secs as f64 / 3600.0).replace(".0 h", " h") }));
+            },
+            "remindClear" => if let Some(i) = self.idx(self.active) { self.tabs[i].remind = None; self.tabs[i].due = false; self.push_state(); },
+            "agentStop" => { let mut s = self.s.clone(); s.agent.enabled = false; self.set_settings(s); self.toast("Claude control is off. Turn it back on in Settings, AI."); }
             "key" => if let Some(k) = v["k"].as_str() { if KEYS.contains(&k) { self.key(k) } },
             "onboard" => if self.mode == Mode::Onboard {
                 if let Ok(mut s) = serde_json::from_value::<Settings>(v["settings"].clone()) { s.onboarded = true; self.set_settings(s); }
@@ -677,8 +734,21 @@ impl App {
     fn page_cmd(&mut self, id: u64, body: &str, uri: &str) {
         let Ok(v) = serde_json::from_str::<Value>(body) else { return };
         let c = v["c"].as_str().unwrap_or("");
-        if c == "key" {
-            if v["t"].as_str() == Some(self.token.as_str()) { if let Some(k) = v["k"].as_str() { if KEYS.contains(&k) { self.key(k) } } }
+        if matches!(c, "key" | "bg" | "notify") {
+            if v["t"].as_str() != Some(self.token.as_str()) { return }
+            match c {
+                "key" => if let Some(k) = v["k"].as_str() { if KEYS.contains(&k) { self.key(k) } },
+                "bg" => if let Some(u) = v["u"].as_str() { if u.starts_with("http://") || u.starts_with("https://") { self.new_tab(u, false); } },
+                _ => if self.s.privacy.notifications { if let Some(i) = self.idx(id) {
+                    self.tabs[i].notify = Some(Instant::now());
+                    let host = host_of(&self.tabs[i].url).trim_start_matches("www.").to_string();
+                    let title: String = v["title"].as_str().unwrap_or("").chars().take(120).collect();
+                    let body: String = v["body"].as_str().unwrap_or("").chars().take(160).collect();
+                    self.toast_as(&format!("{host}: {title}{}", if body.is_empty() { String::new() } else { format!(" — {body}") }), "green");
+                    if !self.focused { self.window.request_user_attention(Some(tao::window::UserAttentionType::Informational)); }
+                    self.push_state();
+                } },
+            }
             return;
         }
         // everything else is only for our own crowex:// pages
@@ -706,6 +776,97 @@ impl App {
         }
     }
 
+    /// A tab finished loading: answer agent calls that were waiting for it.
+    fn wake(&mut self, id: u64) {
+        let (now, keep): (Vec<_>, Vec<_>) = std::mem::take(&mut self.waiters).into_iter().partition(|(t, _)| *t == id);
+        self.waiters = keep;
+        for (_, w) in now {
+            match w {
+                Waiter::Reply(r, msg) => { let _ = r.send(Ok(msg)); }
+                Waiter::Read(r, max) => self.read_page(id, r, max),
+            }
+        }
+    }
+
+    fn read_page(&self, id: u64, reply: agent::Reply, max: usize) {
+        let Some(t) = self.tabs.iter().find(|t| t.id == id) else { let _ = reply.send(Err("No such tab".into())); return };
+        let _ = t.view.evaluate_script_with_callback(&agent::read_js(max), move |r| { let _ = reply.send(Ok(agent::decode(&r))); });
+    }
+
+    /// One tool call from Claude. Pages are driven with scripts; Crowex's own pages are off limits.
+    fn agent(&mut self, call: agent::Call) {
+        let (a, reply) = (&call.args, call.reply);
+        self.agent_seen = Some(Instant::now());
+        self.push_state();
+        let id = a["tab"].as_u64().unwrap_or(self.active);
+        let Some(i) = self.idx(id) else { let _ = reply.send(Err(format!("No tab {id}. Call list_tabs."))); return };
+        let internal = is_internal(&self.tabs[i].url);
+        let run = |t: &Tab, js: String, reply: agent::Reply| { let _ = t.view.evaluate_script_with_callback(&js, move |r| { let _ = reply.send(Ok(agent::decode(&r))); }); };
+        match call.tool.as_str() {
+            "list_tabs" => {
+                let list: Vec<String> = self.tabs.iter().map(|t| format!("{} {}{} — {}", t.id, if t.id == self.active { "(active) " } else { "" },
+                    if t.title.is_empty() { "New tab" } else { &t.title }, if is_internal(&t.url) { "crowex://".to_string() + internal_name(&t.url) } else { t.url.clone() })).collect();
+                let _ = reply.send(Ok(list.join("\n")));
+            }
+            "open_tab" => {
+                let url = resolve(a["url"].as_str().unwrap_or(""), &self.s);
+                let nid = self.new_tab(&url, !a["background"].as_bool().unwrap_or(false));
+                self.waiters.push((nid, Waiter::Reply(reply, format!("Opened tab {nid}: {url}"))));
+            }
+            "navigate" => {
+                let q = a["url"].as_str().unwrap_or("").trim().to_string();
+                let t = &self.tabs[i];
+                let js = match q.as_str() { "back" => "history.back()", "forward" => "history.forward()", "reload" => "location.reload()", _ => "" };
+                if !js.is_empty() { let _ = t.view.evaluate_script(js); }
+                else {
+                    let url = resolve(&q, &self.s);
+                    if is_internal(&url) { let _ = reply.send(Err("Crowex's own pages can't be opened by an agent".into())); return }
+                    let prev = self.active;
+                    self.active = id;
+                    self.navigate(&url);
+                    if prev != id { self.active = prev; self.push_state(); }
+                }
+                let nid = if self.idx(id).is_some() { id } else { self.active }; // navigating across a protection exception rebuilds the tab
+                self.waiters.push((nid, Waiter::Reply(reply, format!("Loaded in tab {nid}. Call read_page to see it."))));
+            }
+            "switch_tab" => { self.activate(id); let _ = reply.send(Ok(format!("Showing tab {id}"))); }
+            "close_tab" => { self.close_tab(id); let _ = reply.send(Ok(format!("Closed tab {id}"))); }
+            _ if internal => { let _ = reply.send(Err("This is a Crowex page (new tab or settings). Navigate to a website first.".into())); }
+            "read_page" => {
+                let max = a["max_chars"].as_u64().unwrap_or(20_000).clamp(500, 200_000) as usize;
+                if self.tabs[i].loading { self.waiters.push((id, Waiter::Read(reply, max))) } else { self.read_page(id, reply, max) }
+            }
+            "click" => run(&self.tabs[i], agent::click_js(a), reply),
+            "type" => run(&self.tabs[i], agent::type_js(a), reply),
+            "scroll" => run(&self.tabs[i], agent::scroll_js(a), reply),
+            "run_js" => run(&self.tabs[i], agent::run_js(a["code"].as_str().unwrap_or("")), reply),
+            other => { let _ = reply.send(Err(format!("Unknown tool {other}"))); }
+        }
+    }
+
+    /// Timers: reminders falling due and the "Claude is browsing" sign going quiet.
+    fn tick(&mut self) {
+        let now = Instant::now();
+        let mut changed = false;
+        let mut due = vec![];
+        for t in &mut self.tabs {
+            if t.remind.is_some_and(|r| r <= now) { t.remind = None; t.due = true; changed = true; due.push(if t.title.is_empty() { host_of(&t.url) } else { t.title.clone() }); }
+            // a notification on the tab you're already looking at only needs a moment
+            if t.id == self.active && t.notify.is_some_and(|n| now - n > Duration::from_secs(8)) { t.notify = None; changed = true; }
+        }
+        if self.agent_seen.is_some_and(|a| now - a > Duration::from_secs(8)) { self.agent_seen = None; changed = true; }
+        if let Some(d) = due.first() {
+            self.toast_as(&format!("Reminder: {d}"), "yellow");
+            if !self.focused { self.window.request_user_attention(Some(tao::window::UserAttentionType::Critical)); }
+        }
+        if changed { self.push_state() }
+    }
+    fn next_wake(&self) -> Option<Instant> {
+        let rem = self.tabs.iter().filter_map(|t| t.remind);
+        let notes = self.tabs.iter().filter(|t| t.id == self.active).filter_map(|t| t.notify.map(|n| n + Duration::from_secs(8)));
+        rem.chain(notes).chain(self.agent_seen.map(|a| a + Duration::from_secs(8))).min()
+    }
+
     fn handle(&mut self, ev: Ev, target: &EventLoopWindowTarget<Ev>, flow: &mut ControlFlow) {
         match ev {
             Ev::Chrome(b) => self.chrome_cmd(&b, target, flow),
@@ -715,7 +876,13 @@ impl App {
                     if v["t"].as_str() == Some(self.token.as_str()) { if let Some(k) = v["k"].as_str() { if KEYS.contains(&k) { self.key(k) } } }
                 }
             }
-            Ev::Title(id, t) => if let Some(i) = self.idx(id) { self.tabs[i].title = t.chars().take(200).collect(); self.push_state() },
+            Ev::Title(id, t) => if let Some(i) = self.idx(id) {
+                let unread = |s: &str| s.starts_with('(') && s[1..].chars().next().is_some_and(|c| c.is_ascii_digit());
+                let tab = &mut self.tabs[i];
+                if id != self.active && self.s.privacy.notifications && unread(&t) && !unread(&tab.title) && !tab.loading { tab.notify = Some(Instant::now()) }
+                tab.title = t.chars().take(200).collect();
+                self.push_state()
+            },
             Ev::Load(id, started, url) => if let Some(i) = self.idx(id) {
                 let t = &mut self.tabs[i];
                 if started && host_of(&url) != host_of(&t.url) { t.blocked = 0; }
@@ -730,7 +897,7 @@ impl App {
                 let _ = changed;
                 if !started { if let Some(t) = self.tabs.get(i) { let _ = t.view.zoom(t.zoom); } }
                 self.push_state();
-                if !started { self.save_session(); }
+                if !started { self.save_session(); self.wake(id); }
             },
             Ev::PanelLoaded => if let Some(t) = self.pending_send.take() { self.send_to_panel(t) },
             Ev::NewTab(u) => { if u.starts_with("http://") || u.starts_with("https://") { self.new_tab(&u, true); } }
@@ -753,6 +920,8 @@ impl App {
                 text.push_str("\n\n");
                 self.send_to_panel(text);
             }
+            Ev::Agent(call) => self.agent(call),
+            Ev::AgentError(e) => { self.agent_port = None; self.toast(&e) }
             Ev::FilterReady => {
                 #[cfg(target_os = "linux")]
                 for t in &self.tabs { lin::apply_filter(&t.view, self.s.privacy.level > 0 && !t.allowed); }
@@ -828,7 +997,9 @@ fn main() {
         tabs: vec![], active: 0, next_id: 1, closed: vec![], panel: None, panel_open: false, pending_send: None,
         side: 0.0, side_anim: None, panel_w: 0.0, panel_anim: None,
         s: s.clone(), shared, blocker, paths, token, mode, install: install_info, focused: true, ready: false, open_args,
+        gate: Arc::new(Mutex::new(agent::Gate::default())), agent_port: None, agent_seen: None, waiters: vec![],
     };
+    app.sync_agent();
     app.side = app.side_target();
     app.layout();
 
@@ -836,6 +1007,7 @@ fn main() {
         *flow = ControlFlow::Wait;
         match event {
             Event::NewEvents(StartCause::Init) => app.layout(),
+            Event::NewEvents(StartCause::ResumeTimeReached { .. }) => app.tick(),
             Event::UserEvent(ev) => app.handle(ev, target, flow),
             Event::WindowEvent { event, .. } => match event {
                 WindowEvent::Resized(_) | WindowEvent::ScaleFactorChanged { .. } => { app.layout(); if app.ready { app.push_state(); } }
@@ -845,9 +1017,9 @@ fn main() {
             },
             _ => {}
         }
-        if *flow != ControlFlow::Exit && (app.side_anim.is_some() || app.panel_anim.is_some()) {
-            if app.step() { *flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(8)); }
-        }
+        if *flow == ControlFlow::Exit { return }
+        if (app.side_anim.is_some() || app.panel_anim.is_some()) && app.step() { *flow = ControlFlow::WaitUntil(Instant::now() + Duration::from_millis(8)); }
+        else if let Some(t) = app.next_wake() { *flow = ControlFlow::WaitUntil(t.max(Instant::now())); }
     });
 }
 

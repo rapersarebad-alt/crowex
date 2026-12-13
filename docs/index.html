@@ -12,27 +12,27 @@
 @font-face{font-family:I;font-weight:600;src:url(fonts/inter-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:T;font-weight:600;src:url(fonts/inter-tight-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:M;font-weight:500;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
-:root{--bg:#161b26;--ink:#f2f4f8;--acc:#0a84ff;--mute:color-mix(in oklab,var(--ink) 58%,var(--bg));--faint:color-mix(in oklab,var(--ink) 36%,var(--bg));
+:root{--bg:#f6f4ef;--ink:#2b2e35;--acc:#8fb3ea;--mute:color-mix(in oklab,var(--ink) 58%,var(--bg));--faint:color-mix(in oklab,var(--ink) 36%,var(--bg));
 --s1:color-mix(in oklab,var(--ink) 4%,var(--bg));--s2:color-mix(in oklab,var(--ink) 7%,var(--bg));--line:color-mix(in oklab,var(--ink) 10%,transparent);
---hi:rgba(255,255,255,.09);--sheen:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%,rgba(255,255,255,.025));--ease:cubic-bezier(.2,.8,.2,1)}
+--hi:rgba(255,255,255,0);--sheen:linear-gradient(135deg,rgba(255,255,255,.06),rgba(255,255,255,0) 45%,rgba(255,255,255,.025));--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(70% 45% at 10% 0%,rgba(10,132,255,.22),transparent 70%) no-repeat,radial-gradient(60% 40% at 100% 60%,rgba(191,90,242,.12),transparent 70%) no-repeat,var(--bg);color:var(--ink);font:400 16px/1.6 I,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 I,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 .w{max-width:1120px;margin:0 auto;padding:0 24px}
 header{display:flex;align-items:center;justify-content:space-between;height:72px}
 .brand{display:flex;align-items:center;gap:10px;font:600 17px T;text-decoration:none}.brand img{width:28px;height:28px;border-radius:8px}
 nav a{color:var(--mute);text-decoration:none;margin-left:24px;font-size:14px;transition:color .2s}nav a:hover{color:var(--ink)}
 .hero{text-align:center;padding:72px 0 40px}
-.mark{width:88px;height:88px;border-radius:22%;box-shadow:0 0 0 1px var(--line),0 18px 60px rgba(233,230,223,.08)}
+.mark{width:88px;height:88px;border-radius:22%;box-shadow:0 0 0 1px var(--line)}
 h1{font:600 clamp(40px,7vw,72px)/1.04 T;letter-spacing:-.035em;margin:28px 0 16px}
 .lead{max-width:620px;margin:0 auto;color:var(--mute);font-size:18px}
 .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:34px 0 10px}
 .btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;
 background:var(--sheen),var(--s2);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line);transition:transform .25s var(--ease),box-shadow .25s}
-.btn:hover{transform:translateY(-1px);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--line),0 8px 30px rgba(233,230,223,.07)}
-.btn.p{background:var(--acc);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 30px -8px rgba(10,132,255,.7)}
+.btn:hover{filter:brightness(.97)}
+.btn.p{background:var(--acc);color:#1d2433;box-shadow:0 0 0 1px #7ea0d6}
 .note{color:var(--faint);font-size:13px}
-.shot{margin:48px auto 0;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px var(--line),inset 0 1px 0 var(--hi),0 40px 120px rgba(0,0,0,.6),0 0 80px rgba(233,230,223,.05)}
+.shot{margin:48px auto 0;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
 .shot img{display:block;width:100%;height:auto}
 section{padding:96px 0 0}
 h2{font:600 clamp(28px,4vw,40px)/1.1 T;letter-spacing:-.025em;margin:0 0 12px;text-align:center}
@@ -57,7 +57,7 @@ footer{margin:110px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);col
 <div class="hero">
 <img class="mark" src="img/icon.png" alt="Crowex icon">
 <h1>The quiet way<br>to browse.</h1>
-<p class="lead">Crowex blocks ads, trackers and cookie banners before they load, searches with DuckDuckGo, and keeps Claude, ChatGPT or Codex one shortcut away.</p>
+<p class="lead">Crowex blocks ads, trackers and cookie banners before they load, color-codes your tabs so you know what needs you, and lets Claude use the browser for you.</p>
 <div class="cta">
 <a class="btn p" href="https://github.com/oi3h/crowex/releases/latest/download/Crowex-Setup.exe">Download for Windows</a>
 <a class="btn" href="#download">Linux</a>
@@ -75,17 +75,19 @@ footer{margin:110px 0 0;padding:28px 0 48px;border-top:1px solid var(--line);col
 <div class="card"><div class="num">Ctrl Shift A</div><b>AI side panel</b><p>Claude, ChatGPT or Codex next to any page. <em>Send page</em> puts the title, link and your selection into the prompt.</p></div>
 <div class="card"><div class="num">DuckDuckGo</div><b>Private search</b><p>Ad-free DuckDuckGo results by default. Startpage, Brave, Google, Bing or your own engine are one click away.</p></div>
 <div class="card"><div class="num">Widgets</div><b>A new tab worth opening</b><p>Clock, calendar, protection status and your AI assistant, above your favorite sites. Turn widgets off in Settings.</p></div>
+<div class="card"><div class="num">MCP</div><b>Claude can use it</b><p>Turn on Claude control and Claude Code or Claude Desktop can open tabs, read pages, click and type — with a purple sign and a Stop button while it works.</p></div>
+<div class="card"><div class="num">4 colors</div><b>Tabs that tell you things</b><p>Yellow: a reminder is due. Red: the page isn’t secure. Green: a site sent a notification. Blue: a new tab you haven’t opened yet.</p></div>
 <div class="card"><div class="num">Rust</div><b>Light and native</b><p>A small Rust app on your system's own engine — WebView2 on Windows, WebKitGTK on Linux.</p></div>
 </div>
 </section>
 
 <section>
 <h2>Make it yours</h2>
-<p class="sub">Eight themes, light and dark, to start, then every color, shine, glow, corner, font, size and spacing is yours to tune.</p>
+<p class="sub">Tabs on the side or classic tabs on top. Eight pastel themes, light and dark, and then then every color, shine, glow, corner, font, size and spacing is yours to tune.</p>
 <div class="two">
-<div class="shot"><img src="img/settings.webp" width="1320" height="860" alt="Crowex appearance settings"></div>
-<div class="shot"><img src="img/light.webp" width="1320" height="860" alt="Crowex in the Daylight theme"></div>
-<div class="shot"><img src="img/install.webp" width="960" height="680" alt="Crowex installer"></div>
+<div class="shot"><img src="img/settings.webp" width="1320" height="860" alt="Settings explaining the tab colors"></div>
+<div class="shot"><img src="img/light.webp" width="1320" height="860" alt="Classic tabs across the top"></div>
+<div class="shot"><img src="img/install.webp" width="960" height="680" alt="Letting Claude use Crowex"></div>
 </div>
 </section>
 

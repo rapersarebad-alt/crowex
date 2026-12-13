@@ -105,7 +105,7 @@ impl Blocker {
         if p.cookies > 0 { css.push_str(COOKIE_CSS) }
         let cfg = serde_json::json!({
             "tok": token, "keys": keys, "css": css, "ck": p.cookies, "gpc": p.gpc,
-            "yt": p.level > 0 && p.youtube, "allow": p.allow,
+            "yt": p.level > 0 && p.youtube, "allow": p.allow, "nt": p.notifications,
         });
         format!("(()=>{{const C={cfg};{PAGE_JS}}})();")
     }
@@ -120,6 +120,13 @@ const PAGE_JS: &str = r#"
 if(window.__cxDone)return;window.__cxDone=1;
 const post=window.ipc&&window.ipc.postMessage?window.ipc.postMessage.bind(window.ipc):null,top=window===window.top;
 if(top&&post)addEventListener('keydown',e=>{const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;if(!mod&&!e.altKey&&k!=='f5'&&k!=='f12')return;const key=(mod?'C':'')+(e.shiftKey?'S':'')+(e.altKey?'A':'')+':'+k;if(C.keys.includes(key)){e.preventDefault();e.stopImmediatePropagation();post(JSON.stringify({t:C.tok,c:'key',k:key}))}},true);
+// Ctrl/middle-click on a link opens it in a background tab (blue until you look at it)
+const bg=e=>{if(!(e.button===1||(e.button===0&&(e.ctrlKey||e.metaKey))))return;const a=e.target.closest&&e.target.closest('a[href]');if(!a||!/^https?:/.test(a.href))return;e.preventDefault();e.stopImmediatePropagation();post(JSON.stringify({t:C.tok,c:'bg',u:a.href}))};
+if(post){addEventListener('click',bg,true);addEventListener('auxclick',bg,true)}
+// site notifications become a green tab and a message in Crowex
+if(post){const N=function(title,o){post(JSON.stringify({t:C.tok,c:'notify',title:String(title).slice(0,200),body:String(o&&o.body||'').slice(0,300)}))};
+N.permission=C.nt?'granted':'denied';N.requestPermission=cb=>{if(typeof cb==='function')cb(N.permission);return Promise.resolve(N.permission)};
+N.prototype.close=function(){};N.prototype.addEventListener=function(){};try{Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
 if(C.gpc){try{Object.defineProperty(Navigator.prototype,'globalPrivacyControl',{get:()=>true,configurable:true})}catch(e){}}
 const h=location.hostname;if(C.allow.some(a=>h===a||h.endsWith('.'+a)))return;
 if(C.css){const st=document.createElement('style');st.textContent=C.css;const put=()=>{const p=document.head||document.documentElement;if(p&&st.parentNode!==p)p.appendChild(st)};put();new MutationObserver(put).observe(document.documentElement,{childList:true});document.addEventListener('DOMContentLoaded',put)}
