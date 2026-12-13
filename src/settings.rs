@@ -73,6 +73,10 @@ impl Default for Ai { fn default() -> Self { Self { provider: "claude".into(), c
 pub struct Agent { pub enabled: bool, pub port: u16, pub key: String }
 impl Default for Agent { fn default() -> Self { Self { enabled: false, port: 47615, key: String::new() } } }
 
+#[derive(Serialize, Deserialize, Clone, Debug, PartialEq, Default)]
+#[serde(default)]
+pub struct Todo { pub text: String, pub done: bool }
+
 #[derive(Serialize, Deserialize, Clone, Debug, PartialEq)]
 pub struct Fav { pub name: String, pub url: String }
 
@@ -88,6 +92,9 @@ pub struct Settings {
     pub agent: Agent,
     pub favorites: Vec<Fav>,
     pub devtools: bool,
+    /// the Notes and To-do widgets on the new tab page
+    pub notes: String,
+    pub todos: Vec<Todo>,
 }
 impl Default for Settings {
     fn default() -> Self {
@@ -102,6 +109,8 @@ impl Default for Settings {
             agent: Agent::default(),
             favorites: vec![f("DuckDuckGo", "https://duckduckgo.com"), f("Claude", "https://claude.ai"), f("ChatGPT", "https://chatgpt.com"), f("GitHub", "https://github.com"), f("Wikipedia", "https://wikipedia.org"), f("YouTube", "https://youtube.com")],
             devtools: false,
+            notes: String::new(),
+            todos: vec![],
         }
     }
 }
@@ -151,6 +160,10 @@ impl Settings {
         self.ai.width = self.ai.width.clamp(320, 640);
         self.agent.port = self.agent.port.max(1024);
         if self.agent.key.len() > 64 || !self.agent.key.chars().all(|c| c.is_ascii_hexdigit()) { self.agent.key.clear() }
+        cap(&mut self.notes, 20_000);
+        self.todos.truncate(100);
+        for t in &mut self.todos { cap(&mut t.text, 200) }
+        self.todos.retain(|t| !t.text.trim().is_empty());
         self.favorites.truncate(24);
         for f in &mut self.favorites { cap(&mut f.name, 40); cap(&mut f.url, 400) }
         self.favorites.retain(|f| !f.name.trim().is_empty() && !f.url.trim().is_empty());
@@ -184,6 +197,7 @@ mod tests {
         s.search.engine = "custom".into();
         s.search.custom = "javascript:alert(1)".into();
         s.appearance.tabs = "diagonal".into();
+        s.todos = vec![Todo { text: "x".repeat(500), done: true }, Todo::default()];
         s.agent.key = "\"; rm".into();
         let s = s.sanitize();
         assert_eq!(s.appearance.bg, "#f6f4ef");
@@ -193,6 +207,7 @@ mod tests {
         assert_eq!(s.privacy.allow, vec!["ok.com".to_string()]);
         assert_eq!(s.search.engine, "duckduckgo");
         assert_eq!(s.appearance.tabs, "side");
+        assert_eq!((s.todos.len(), s.todos[0].text.len()), (1, 200));
         assert!(s.agent.key.is_empty());
     }
 }

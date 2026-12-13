@@ -757,6 +757,8 @@ impl App {
             "nav" => if let Some(q) = v["q"].as_str() { self.active = id; self.navigate(q) },
             "panel" => self.open_panel(true),
             "favorites" => if let Ok(list) = serde_json::from_value::<Vec<Fav>>(v["list"].clone()) { let mut s = self.s.clone(); s.favorites = list; self.set_settings(s); },
+            "notes" => if let Some(t) = v["text"].as_str() { let mut s = self.s.clone(); s.notes = t.into(); self.set_settings(s); },
+            "todos" => if let Ok(list) = serde_json::from_value::<Vec<settings::Todo>>(v["list"].clone()) { let mut s = self.s.clone(); s.todos = list; self.set_settings(s); },
             "saveSettings" => if let Ok(mut s) = serde_json::from_value::<Settings>(v["settings"].clone()) {
                 s.onboarded = true;
                 let devtools_changed = s.devtools != self.s.devtools;

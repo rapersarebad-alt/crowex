@@ -5,10 +5,10 @@
 html,body{min-height:100%}
 body{background:var(--bg);overflow-x:hidden}
 /* one centered column; every block shares its width, so edges line up */
-main{width:min(720px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:48px 0;display:flex;flex-direction:column;justify-content:center;gap:28px;animation:rise var(--slow) var(--ease) both}
+main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:32px 0;display:flex;flex-direction:column;justify-content:center;gap:22px;animation:rise var(--slow) var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .now{text-align:center}
-.now b{display:block;font:600 4.4rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.now b{display:block;font:600 3.6rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .now span{display:block;margin-top:8px;color:var(--mute);font-size:1.02rem}
 form{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid) var(--ease)}
 form:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
@@ -29,7 +29,7 @@ form .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
 .add .ico{background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line2)}
 /* widgets: three equal cards, same height, content on the same lines */
 .wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.w{height:196px;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
+.w{height:200px;position:relative;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
 a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filter:brightness(.94)}
 .w .top{display:flex;align-items:center;justify-content:space-between;height:26px;flex:none}
 .w .top b{font-weight:600}.w .top small{font-size:.74rem;font-weight:600;opacity:.75}
@@ -40,10 +40,31 @@ a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filte
 .cal table{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;font-size:.72rem;text-align:center;font-variant-numeric:tabular-nums}
 .cal th{color:var(--faint);font-weight:600;height:18px}
 .cal td{height:20px;font-weight:500}.cal td.o{color:var(--faint)}
-.cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-weight:700}
+.cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:var(--pink-i);font-weight:700}
+.cal .top b{color:var(--pink-i)}
+.w.wide{grid-column:span 2}
+/* Notes: a sticky note — warm paper, an amber title, nothing else in the way */
+.notes{--paper:#fbf0c4;background:var(--paper);color:#4a3d16;box-shadow:0 0 0 1px #ecdc9c;padding:16px 0 0;overflow:hidden}
+.notes .top{padding:0 16px}.notes .top b{color:#a36d00}.notes .top small{color:#8a6c2a}
+.notes textarea{flex:1;width:100%;margin-top:6px;padding:4px 16px 14px;border:0;background:none;resize:none;color:inherit;font:400 .95rem/1.55 var(--font)}
+.notes textarea::placeholder{color:#a58f55}
+/* To-do: a checklist with round orange checks */
+.todo .top b{color:var(--orange-i)}.todo .top small{color:var(--mute)}
+.todo ul{list-style:none;padding:0;margin:6px 0 0;flex:1;overflow-y:auto;scrollbar-width:thin}
+.todo li{display:flex;align-items:center;gap:9px;min-height:28px;font-size:.9rem}
+.todo li .ck{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--orange-i);display:grid;place-items:center}
+.todo li.done .ck{background:var(--orange);box-shadow:inset 0 0 0 1.5px var(--orange-i)}
+.todo li.done .ck::after{content:"";width:8px;height:5px;border:solid var(--orange-i);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
+.todo li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo li.done span{color:var(--faint);text-decoration:line-through}
+.todo li .del{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mute);opacity:0}.todo li:hover .del{opacity:1}.todo li .del:hover{background:var(--s2)}
+.todo li .del svg{width:10px;height:10px}
+.todo input{margin-top:6px;height:32px;padding:0 10px;border:0;border-radius:var(--r1);background:var(--s1);box-shadow:var(--edge);font-size:.88rem;color:var(--ink)}
+.todo input:focus{box-shadow:0 0 0 1.5px var(--orange-i)}
+.todo .none{color:var(--faint);font-size:.88rem;margin:8px 0 0}
 .prot{background:var(--teal);color:var(--teal-i);box-shadow:0 0 0 1px color-mix(in oklab,var(--teal),var(--teal-i) 18%)}
 .ai{background:var(--purple);color:var(--purple-i);box-shadow:0 0 0 1px color-mix(in oklab,var(--purple),var(--purple-i) 18%)}
-@media (max-width:640px){.wg{grid-template-columns:minmax(0,1fr)}.w{height:auto;min-height:120px}.now b{font-size:3.4rem}}
+@media (max-width:640px){.wg{grid-template-columns:minmax(0,1fr)}.w.wide{grid-column:auto}.w{height:auto;min-height:150px}.now b{font-size:3.4rem}}
 dialog{margin:auto;border:0;padding:24px;border-radius:calc(var(--r3) + 8px);width:min(360px,90vw);background:var(--sheen),var(--card);color:var(--ink);box-shadow:var(--edge),0 30px 80px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:color-mix(in oklab,var(--bg) 50%,transparent);backdrop-filter:blur(8px)}
 dialog h2{font:700 1.2rem var(--disp);text-align:center;margin-bottom:16px}
@@ -81,12 +102,28 @@ function tickNow(){
   const d=new Date();$('#tm').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
   if(d.getDate()!==day){day=d.getDate();$('#dt').textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});const c=$('#cal');if(c)c.innerHTML=calHtml(d)}
 }
+function paintTodos(){
+  const t=S.todos,left=t.filter(x=>!x.done).length;
+  $('#tdn').textContent=t.length?`${left} left`:'';
+  $('#tdl').innerHTML=t.length?t.map((x,i)=>[x,i]).sort((a,b)=>a[0].done-b[0].done).map(([x,i])=>`<li class="${x.done?'done':''}"><button class="ck" data-ck="${i}" aria-label="${x.done?'Mark not done':'Mark done'}: ${esc(x.text)}"></button><span title="${esc(x.text)}">${esc(x.text)}</span><button class="del" data-del="${i}" aria-label="Delete ${esc(x.text)}"><svg><use href="#x"/></svg></button></li>`).join(''):'<p class="none">Nothing to do. Add something below.</p>';
+}
 function paintWidgets(){
-  const on=S.startup.widgets!==false;$('#wg').hidden=!on;if(!on)return;const p=S.privacy;
-  $('#wg').innerHTML=`<div class="w cal" id="cal">${calHtml(new Date())}</div>
+  const on=S.startup.widgets!==false;$('#wg').hidden=!on;if(!on)return;
+  // don't rebuild under the user's cursor; their own typing is what just changed
+  if($('#wg').contains(document.activeElement)){paintTodos();return}
+  const p=S.privacy;
+  $('#wg').innerHTML=`<div class="w wide notes"><div class="top"><b>Notes</b><small id="nts"></small></div><textarea id="nt" placeholder="Write anything. It's saved as you type." maxlength="20000" spellcheck="true" aria-label="Notes">${esc(S.notes)}</textarea></div>
+   <div class="w todo"><div class="top"><b>To-do</b><small id="tdn"></small></div><ul id="tdl"></ul><input id="tdi" placeholder="Add a to-do" maxlength="200" aria-label="Add a to-do"></div>
+   <div class="w cal" id="cal">${calHtml(new Date())}</div>
    <a class="w prot" href="settings.html#privacy"><span class="top"><svg class="ic"><use href="#hand"/></svg><small>${p.level?'On':'Off'}</small></span><span class="end"><b>${LEVEL[p.level]||''} protection</b><small>${(INFO.domains||0).toLocaleString()} domains · ${COOK[p.cookies]||''}</small></span></a>
    <button class="w ai" id="aiw"><span class="top"><svg class="ic"><use href="#spark"/></svg><small>Ctrl ⇧ A</small></span><span class="end"><b>Ask ${esc(PROVN[S.ai.provider]||'AI')}</b><small>Opens beside this page</small></span></button>`;
+  paintTodos();
 }
+let ntT=0;
+document.addEventListener('input',e=>{if(e.target.id!=='nt')return;S.notes=e.target.value;$('#nts').textContent='Saving…';clearTimeout(ntT);ntT=setTimeout(()=>{send({c:'notes',text:S.notes});$('#nts').textContent='Saved'},400)});
+document.addEventListener('keydown',e=>{if(e.target.id!=='tdi'||e.key!=='Enter')return;const v=e.target.value.trim();if(!v)return;S.todos=S.todos.concat([{text:v,done:false}]);e.target.value='';paintTodos();send({c:'todos',list:S.todos})});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ck],[data-del]');if(!c)return;const d=c.dataset;
+  if(d.ck){S.todos[+d.ck].done=!S.todos[+d.ck].done}else{S.todos.splice(+d.del,1)}paintTodos();send({c:'todos',list:S.todos})});
 tickNow();setInterval(tickNow,1000);
 document.addEventListener('click',e=>{if(e.target.closest('#aiw'))send({c:'panel'})});
 function host(u){try{return new URL(/^[a-z]+:\/\//i.test(u)?u:'https://'+u).hostname}catch{return ''}}
