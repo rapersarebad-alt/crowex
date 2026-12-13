@@ -31,7 +31,7 @@ main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:3
 .add .ico{background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line2)}
 /* widgets: three equal cards, same height, content on the same lines */
 .wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.w{height:200px;position:relative;box-shadow:0 8px 24px -14px rgba(20,30,70,.35)!important;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
+.w{height:216px;position:relative;box-shadow:0 8px 24px -14px rgba(20,30,70,.35)!important;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
 a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filter:brightness(.94)}
 .w .top{display:flex;align-items:center;justify-content:space-between;height:26px;flex:none}
 .w .top b{font-weight:600}.w .top small{font-size:.74rem;font-weight:600;opacity:.75}
@@ -42,52 +42,44 @@ a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filte
 .w .top b.h{font-size:var(--t-3)}
 .w .pill{height:22px;padding:0 9px;border-radius:999px;display:inline-flex;align-items:center;font-size:var(--t-cap);font-weight:700;background:rgba(255,255,255,.22)}
 .w .top .hd{display:flex;align-items:center;gap:8px}
-/* Protection: what is on, one line each */
-.plist{list-style:none;margin:auto 0 0;padding:0;display:grid;gap:8px}
-.plist li{display:flex;align-items:center;gap:9px;font-size:var(--t-call)}
-.plist li i{width:18px;height:18px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.22)}
-.plist li i svg{width:11px;height:11px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+/* Protection: a riot-shield officer doodle, then what is on */
+.prot{background:color-mix(in oklab,var(--teal) 72%,black);color:#fff;box-shadow:none}
+.scene{display:block;width:100%;height:96px;margin-top:2px;overflow:hidden}
+.scene *{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.scene .f{fill:rgba(255,255,255,.16)}.scene .w2{fill:#fff;stroke:none}.scene .g{stroke:rgba(255,255,255,.35)}
+.scene text{fill:#fff;stroke:none;font:700 8px var(--font)}
+.fall{animation:fall 4.8s cubic-bezier(.4,0,.6,1) infinite both}
+.fall.b{animation-delay:1.6s}.fall.c{animation-delay:3.2s}
+@keyframes fall{0%{transform:translate(0,-40px);opacity:0}8%{opacity:1}36%{transform:translate(0,0)}42%{transform:translate(-3px,-5px)}78%{transform:translate(-52px,var(--dy,60px)) rotate(-140deg);opacity:1}100%{transform:translate(-58px,var(--dy,60px)) rotate(-160deg);opacity:0}}
+.still .fall{animation:none}
+.plist{list-style:none;margin:auto 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px 8px}
+.plist li{display:flex;align-items:center;gap:6px;font-size:var(--t-foot);font-weight:500;min-width:0}
+.plist li i{width:15px;height:15px;flex:none;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.24)}
+.plist li i svg{width:9px;height:9px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .plist li.off{opacity:.6}
-.plist li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.plist li em{white-space:nowrap;font-style:normal;font-weight:600;opacity:.85;font-size:var(--t-foot)}
-/* Ask: a prompt box and a few starters */
-.askf{margin-top:auto;display:flex;align-items:center;gap:8px;height:38px;padding:0 4px 0 12px;border-radius:var(--r2);background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
-.askf:focus-within{background:rgba(255,255,255,.24);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
-.askf input{flex:1;min-width:0;height:100%;border:0;background:none;color:#fff;font-size:var(--t-call)}
-.askf input::placeholder{color:rgba(255,255,255,.7)}
-.askf button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--purple-i);flex:none}
-.askf button svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.starts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.starts button{height:26px;padding:0 10px;border-radius:999px;font-size:var(--t-foot);font-weight:500;color:#fff;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
-.starts button:hover{background:rgba(255,255,255,.26)}
-.cal table{width:100%;margin-top:8px;border-collapse:collapse;table-layout:fixed;font-size:.72rem;text-align:center;font-variant-numeric:tabular-nums}
-.cal th{color:var(--faint);font-weight:600;height:18px}
-.cal td{height:20px;font-weight:500}.cal td.o{color:var(--faint)}
-.cal td.t span{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700}
-.cal .top b{color:var(--pink);font-size:var(--t-3)}
-.w.wide{grid-column:span 2}
-/* Notes: a sticky note — warm paper, an amber title, nothing else in the way */
-.notes{--paper:#fffbea;background:var(--paper);color:#3d3416;box-shadow:0 0 0 1px #f0e3a8;padding:0;overflow:hidden}
-:root.dark .notes{--paper:#2b2716;color:#f3ecd2;box-shadow:0 0 0 1px #4a4120}
-.notes .top{height:auto;padding:16px 16px 8px;background:var(--yellow);color:#4d3a00}
-.notes .top>*{line-height:26px}.notes .top b{font-size:var(--t-3)}.notes .top small{color:#6b5200}
-.notes textarea{flex:1;width:100%;padding:10px 16px 14px;border:0;background:none;resize:none;color:inherit;font:400 .95rem/1.55 var(--font)}
-.notes textarea::placeholder{color:#b3a46e}
-/* To-do: a checklist with round orange checks */
-.todo .top b{color:var(--orange);font-size:var(--t-3)}.todo .top small{color:var(--orange);font:700 var(--t-2) var(--disp);opacity:1}
-.todo ul{list-style:none;padding:0;margin:6px 0 0;flex:1;overflow-y:auto;scrollbar-width:thin}
-.todo li{display:flex;align-items:center;gap:9px;min-height:28px;font-size:.9rem}
-.todo li .ck{width:18px;height:18px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--faint);display:grid;place-items:center}
-.todo li.done .ck{background:var(--orange);box-shadow:none}
-.todo li.done .ck::after{content:"";width:8px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg)}
-.todo li span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.todo li.done span{color:var(--faint);text-decoration:line-through}
+.plist li span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Ask: styled like the Claude app: ivory paper, clay accent, serif greeting, rounded composer */
+.ai{--clay:#d97757;--ivory:#faf9f5;--slate:#141413;--oat:#e8e6dc;--cloud:#5e5d59;background:var(--ivory);color:var(--slate);box-shadow:inset 0 0 0 1px var(--oat)}
+:root.dark .ai{--ivory:#262624;--slate:#faf9f5;--oat:#3d3d3a;--cloud:#b0aea5}
+.ai .spk{width:24px;height:24px;fill:var(--clay);stroke:none}
+.ai .pill{background:none;box-shadow:inset 0 0 0 1px var(--oat);color:var(--cloud);font-weight:600}
+.ai .hi{font:500 1.5rem/1.1 CxSerif,Georgia,serif;letter-spacing:-.01em;margin:8px 0 10px;color:var(--slate)}
+.askf{display:flex;align-items:center;gap:6px;height:44px;padding:0 6px 0 14px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 1px var(--oat),0 2px 8px -2px rgba(20,20,19,.08)}
+:root.dark .askf{background:#30302e}
+.askf:focus-within{box-shadow:inset 0 0 0 1px var(--clay),0 2px 10px -2px rgba(217,119,87,.3)}
+.askf input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--slate);font-size:var(--t-call)}
+.askf input::placeholder{color:var(--cloud);opacity:.8}
+.askf button{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--clay);color:#fff;flex:none}
+.askf button:hover{filter:brightness(1.06)}
+.askf button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.starts{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.starts button{height:26px;padding:0 10px;border-radius:999px;font-size:var(--t-foot);font-weight:500;color:var(--cloud);background:none;box-shadow:inset 0 0 0 1px var(--oat)}
+.starts button:hover{background:color-mix(in oklab,var(--clay) 12%,transparent);color:var(--slate)}
 .todo li .del{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;color:var(--mute);opacity:0}.todo li:hover .del{opacity:1}.todo li .del:hover{background:var(--s2)}
 .todo li .del svg{width:10px;height:10px}
 .todo input{margin-top:6px;height:32px;padding:0 10px;border:0;border-radius:var(--r1);background:var(--s1);box-shadow:var(--edge);font-size:.88rem;color:var(--ink)}
 .todo input:focus{box-shadow:0 0 0 1.5px var(--orange)}
 .todo .none{color:var(--faint);font-size:.88rem;margin:8px 0 0}
-.prot{background:color-mix(in oklab,var(--teal) 72%,black);color:#fff;box-shadow:none}
-.ai{background:color-mix(in oklab,var(--purple) 82%,black);color:#fff;box-shadow:none}
 @media (max-width:640px){.wg{grid-template-columns:minmax(0,1fr)}.w.wide{grid-column:auto}.w{height:auto;min-height:150px}.now b{font-size:3.4rem}}
 dialog{margin:auto;border:0;padding:24px;border-radius:calc(var(--r3) + 8px);width:min(360px,90vw);background:var(--sheen),var(--card);color:var(--ink);box-shadow:var(--edge),0 30px 80px -20px rgba(0,0,0,.6)}
 dialog::backdrop{background:color-mix(in oklab,var(--bg) 50%,transparent);backdrop-filter:blur(8px)}
@@ -114,6 +106,17 @@ let S,INFO={};
 // signal colors (red, yellow, green, blue) are left out so favorites never look like a warning or a reminder
 const COLORS=['indigo','purple','orange','teal','brown'];
 const tint=n=>COLORS[[...n].reduce((h,c)=>h*31+c.charCodeAt(0)>>>0,7)%COLORS.length];
+const SCENE=`<svg class="scene" viewBox="40 2 164 98" aria-hidden="true">
+<path class="g" d="M20 97h200"/>
+<g class="f"><path d="M112 78l-2 19M128 78l2 19" style="fill:none"/><path d="M104 97h10M126 97h10" style="fill:none"/><rect x="106" y="58" width="28" height="22" rx="7"/></g>
+<path d="M106 72h28M106 63c0-3 2-5 5-5" style="fill:none"/><circle cx="113" cy="66" r="2" class="w2"/>
+<path d="M108 62 106 38M132 62l2-30" />
+<circle cx="120" cy="50" r="8" class="f"/><path d="M111 49a9 9 0 0 1 18 0z" class="w2"/><path d="M109 49h22M117 53h.1M123 53h.1M118 56.5q2 1.5 4 0" />
+<rect x="82" y="24" width="72" height="12" rx="6" transform="rotate(-14 118 30)" class="f"/><path d="M96 29l22-5" style="stroke:rgba(255,255,255,.55)" transform="rotate(0)"/>
+<g transform="translate(100 24)"><g class="fall a" style="--dy:62px"><rect x="-10" y="-7" width="20" height="14" rx="3" class="f"/><text x="-6.5" y="3">AD</text></g></g>
+<g transform="translate(126 18)"><g class="fall b" style="--dy:68px"><circle r="8" class="f"/><path d="M-3 -2h.1M3 2h.1M-1 4h.1M2 -4h.1"/></g></g>
+<g transform="translate(147 13)"><g class="fall c" style="--dy:74px"><path d="M-10 0q10-9 20 0-10 9-20 0z" class="f"/><circle r="2.6" class="w2"/></g></g>
+</svg>`;
 const LEVEL=['Off','Standard','Aggressive'],COOK=['Banners shown','Banners hidden','Banners rejected'],PROVN={claude:'Claude',chatgpt:'ChatGPT',codex:'Codex',custom:'your assistant'};
 function calHtml(d){
   const y=d.getFullYear(),m=d.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
@@ -139,12 +142,14 @@ function paintWidgets(){
   $('#wg').innerHTML=`<div class="w wide notes"><div class="top"><b>Notes</b><small id="nts"></small></div><textarea id="nt" placeholder="Write anything. It's saved as you type." maxlength="20000" spellcheck="true" aria-label="Notes">${esc(S.notes)}</textarea></div>
    <div class="w todo"><div class="top"><b>To-do</b><small id="tdn"></small></div><ul id="tdl"></ul><input id="tdi" placeholder="Add a to-do" maxlength="200" aria-label="Add a to-do"></div>
    <div class="w cal" id="cal">${calHtml(new Date())}</div>
-   <a class="w prot" href="settings.html#privacy" title="Open privacy settings"><span class="top"><span class="hd"><svg class="ic"><use href="#hand"/></svg><b class="h">Protection</b></span><span class="pill">${LEVEL[p.level]||''}</span></span>
-    <ul class="plist">${[[p.level>0,'Ads & trackers',p.level?(INFO.domains||0).toLocaleString():'Off'],[p.cookies>0,'Cookie banners',['Shown','Hidden','Rejected'][p.cookies]||''],[p.gpc,'Tracking opt-out',p.gpc?'Sent':'Off'],[p.https_first,'HTTPS first',p.https_first?'On':'Off']]
-      .map(([on,n,v])=>`<li class="${on?'':'off'}"><i>${on?'<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>':''}</i><span>${n}</span><em>${esc(v)}</em></li>`).join('')}</ul></a>
-   <div class="w ai"><span class="top"><span class="hd"><svg class="ic"><use href="#spark"/></svg><b class="h">Ask ${esc(PROVN[S.ai.provider]||'AI')}</b></span><span class="pill" title="Opens the AI panel">Ctrl ⇧ A</span></span>
-    <div class="starts">${['Plan my day','Explain a topic','Write an email'].map(t=>`<button data-start="${t}">${t}</button>`).join('')}</div>
-    <form class="askf" id="askf" autocomplete="off"><input id="aski" placeholder="Ask anything…" maxlength="4000" aria-label="Ask ${esc(PROVN[S.ai.provider]||'AI')}"><button aria-label="Send to the AI panel"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button></form></div>`;
+   <a class="w prot" href="settings.html#privacy" title="Open privacy settings"><span class="top"><span class="hd"><svg class="ic"><use href="#hand"/></svg><b class="h">Protection</b></span><span class="pill" title="${p.level?(INFO.domains||0).toLocaleString()+' blocked sources':''}">${LEVEL[p.level]||''}</span></span>
+    ${SCENE}
+    <ul class="plist">${[[p.level>0,'Ads & trackers'],[p.cookies>0,"Cookies"],[p.gpc,'Opt-out signal'],[p.https_first,'HTTPS first']]
+      .map(([on,n])=>`<li class="${on?'':'off'}"><i>${on?'<svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9"/></svg>':''}</i><span>${n}</span></li>`).join('')}</ul></a>
+   <div class="w ai"><span class="top"><svg class="spk"><use href="#spark"/></svg><span class="pill" title="Opens the AI panel">Ctrl ⇧ A</span></span>
+    <div class="hi">How can I help you today?</div>
+    <form class="askf" id="askf" autocomplete="off"><input id="aski" placeholder="Ask ${esc(PROVN[S.ai.provider]||'AI')}…" maxlength="4000" aria-label="Ask ${esc(PROVN[S.ai.provider]||'AI')}"><button aria-label="Send to the AI panel"><svg viewBox="0 0 24 24"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></button></form>
+    <div class="starts">${['Plan my day','Learn','Write'].map(t=>`<button data-start="${t}">${t}</button>`).join('')}</div></div>`;
   paintTodos();
 }
 let ntT=0;
