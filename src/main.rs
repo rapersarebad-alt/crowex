@@ -21,6 +21,8 @@ use tao::dpi::{LogicalPosition, LogicalSize};
 use tao::event::{Event, StartCause, WindowEvent};
 use tao::event_loop::{ControlFlow, EventLoopBuilder, EventLoopProxy, EventLoopWindowTarget};
 use tao::window::{Icon, ResizeDirection, Window, WindowBuilder};
+#[cfg(windows)]
+use wry::WebViewBuilderExtWindows;
 use wry::{http, NewWindowResponse, PageLoadEvent, Rect, WebContext, WebView, WebViewBuilder};
 
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -399,7 +401,7 @@ impl App {
                 let _ = p6.send_event(Ev::Download(path.and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())).unwrap_or_default(), Some(ok)));
             });
         #[cfg(windows)]
-        { b = b.with_custom_protocol("crowex".into(), proto); }
+        { b = b.with_custom_protocol("crowex".into(), proto).with_https_scheme(true); }
         #[cfg(target_os = "linux")]
         let view = build_on(&self.fixed, b);
         #[cfg(not(target_os = "linux"))]
@@ -991,6 +993,8 @@ fn main() {
         .with_url(format!("{INTERNAL}chrome.html"))
         .with_ipc_handler(move |r: http::Request<String>| { let _ = pc.send_event(Ev::Chrome(r.body().clone())); })
         .with_hotkeys_zoom(false);
+    #[cfg(windows)]
+    let chrome_b = chrome_b.with_https_scheme(true);
     #[cfg(target_os = "linux")]
     let chrome = { use wry::WebViewBuilderExtUnix; chrome_b.build_gtk(&fixed).expect("chrome view") };
     #[cfg(not(target_os = "linux"))]
