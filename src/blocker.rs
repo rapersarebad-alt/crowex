@@ -129,6 +129,16 @@ N.permission=C.nt?'granted':'denied';N.requestPermission=cb=>{if(typeof cb==='fu
 N.prototype.close=function(){};N.prototype.addEventListener=function(){};try{Object.defineProperty(window,'Notification',{value:N,configurable:true,writable:true})}catch(e){}}
 if(C.gpc){try{Object.defineProperty(Navigator.prototype,'globalPrivacyControl',{get:()=>true,configurable:true})}catch(e){}}
 const h=location.hostname;if(C.allow.some(a=>h===a||h.endsWith('.'+a)))return;
+// YouTube: strip ad data from the player responses before the player reads it (first-party video ads cannot be blocked by host)
+if(C.yt&&top&&/(^|\.)youtube\.com$/.test(h)){
+  const K=['adPlacements','playerAds','adSlots','adBreakHeartbeatParams'];
+  const prune=o=>{try{if(o&&typeof o==='object'){for(const k of K)if(k in o)delete o[k];if(o.playerResponse&&typeof o.playerResponse==='object')for(const k of K)if(k in o.playerResponse)delete o.playerResponse[k]}}catch(e){}return o};
+  const jp=JSON.parse;JSON.parse=function(){return prune(jp.apply(this,arguments))};
+  let ipr;try{Object.defineProperty(window,'ytInitialPlayerResponse',{get:()=>ipr,set:v=>{ipr=prune(v)},configurable:true})}catch(e){}
+  const rj=Response.prototype.json;Response.prototype.json=function(){return rj.apply(this,arguments).then(prune)};
+}
+// WebView2 runs this before the page has a root element, so wait for it
+const go=()=>{
 if(C.css){const st=document.createElement('style');st.textContent=C.css;const put=()=>{const p=document.head||document.documentElement;if(p&&st.parentNode!==p)p.appendChild(st)};put();new MutationObserver(put).observe(document.documentElement,{childList:true});document.addEventListener('DOMContentLoaded',put)}
 if(C.ck===2){
   const SEL=['#onetrust-reject-all-handler','.ot-pc-refuse-all-handler','#CybotCookiebotDialogBodyButtonDecline','#CybotCookiebotDialogBodyLevelButtonLevelOptinDeclineAll','#didomi-notice-disagree-button','.didomi-continue-without-agreeing','.fc-cta-do-not-consent','.cmplz-deny','.cky-btn-reject','#cookiescript_reject','.osano-cm-denyAll','.iubenda-cs-reject-btn','#truste-consent-required','button[data-testid="uc-deny-all-button"]','.sp_choice_type_REJECT_ALL','button[mode="secondary"][aria-label*="isagree"]','[data-cookiefirst-action="reject"]','.cc-deny','#cookie_action_close_header_reject','.moove-gdpr-infobar-reject-btn','button[aria-label*="Reject all" i]','button[aria-label*="Decline" i]'];
@@ -147,6 +157,7 @@ if(C.yt&&top&&/(^|\.)youtube\.com$/.test(h)){
   document.documentElement.appendChild(st);
   setInterval(()=>{const p=document.querySelector('.html5-video-player.ad-showing');if(p){const v=p.querySelector('video');if(v&&isFinite(v.duration)&&v.duration>0){v.muted=true;v.currentTime=v.duration}const s=p.querySelector('.ytp-skip-ad-button,.ytp-ad-skip-button,.ytp-ad-skip-button-modern');if(s)s.click()}},250);
 }
+};if(document.documentElement)go();else{const o=new MutationObserver(()=>{if(document.documentElement){o.disconnect();go()}});o.observe(document,{childList:true})}
 "#;
 
 #[cfg(test)]
