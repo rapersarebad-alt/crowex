@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><title>Settings</title>
 <link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
 <style>
-body{min-height:100vh;background:var(--wall) fixed}
+body{min-height:100vh;background:var(--wallpaper) fixed}
 .wrap{display:grid;grid-template-columns:232px minmax(0,1fr);gap:24px;max-width:1000px;margin:0 auto;padding:28px 24px 80px}
-nav{position:sticky;top:28px;align-self:start;display:grid;gap:2px;padding:10px;border-radius:var(--r3);background:var(--sheen),var(--glass);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--edge),var(--lift)}
+nav{position:sticky;top:28px;align-self:start;display:grid;gap:2px;padding:10px;border-radius:var(--r3);background:var(--clear);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge)}
 nav h1{font:700 var(--t-large) var(--disp);letter-spacing:-.025em;margin:6px 0 12px 8px}
 nav a{display:flex;align-items:center;gap:10px;height:40px;padding:0 8px;border-radius:calc(var(--r1) + 2px);color:var(--ink);text-decoration:none;font-weight:500;transition:background var(--fast)}
 nav a .tile{width:26px;height:26px;border-radius:7px}nav a .tile svg{width:15px;height:15px}
@@ -18,7 +18,8 @@ section{display:none;animation:rise var(--mid) var(--ease) both}section.on{displ
 h2{font:700 var(--t-1) var(--disp);letter-spacing:-.022em}
 p.lead{color:var(--mute);margin:4px 0 0;max-width:460px}
 p.note{color:var(--mute);font-size:.84rem;margin:10px 16px 0}
-h3{font:500 .82rem var(--font);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:26px 0 7px 16px}
+h3{font:600 .82rem var(--font);text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:26px 0 7px 16px}
+.walled h3,.walled p.note{color:var(--ink);opacity:.8}
 .group{border-radius:var(--r2);background:var(--sheen),var(--card);box-shadow:var(--edge),var(--lift);overflow:hidden}
 .row{display:flex;align-items:center;gap:14px;min-height:52px;padding:9px 16px;position:relative}
 .row+.row::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--line)}
@@ -47,7 +48,7 @@ input.txt.wide{min-width:0;flex:1}
 kbd{font:500 .8rem var(--font);min-width:26px;text-align:center;padding:4px 8px;border-radius:7px;background:var(--glass2);box-shadow:inset 0 -1px 0 var(--line2),inset 0 0 0 .5px var(--line2);color:var(--ink)}
 textarea{width:100%;height:150px;padding:12px;border-radius:var(--r1);border:0;background:var(--glass);box-shadow:inset 0 0 0 .5px var(--line2);font:.82rem var(--mono);color:var(--ink);resize:vertical}
 .acts{display:flex;gap:8px;padding:12px 16px}
-.preview{margin:16px;height:130px;border-radius:var(--r2);position:relative;overflow:hidden;background:var(--wall);box-shadow:inset 0 0 0 .5px var(--line2)}
+.preview{margin:16px;height:130px;border-radius:var(--r2);position:relative;overflow:hidden;background:var(--wallpaper);box-shadow:inset 0 0 0 .5px var(--line2)}
 .preview .pv-side{position:absolute;left:6px;top:6px;bottom:6px;width:24%;border-radius:calc(var(--r2)*.8);background:var(--sheen),var(--glass);box-shadow:var(--edge)}
 .preview .pv-l{position:absolute;left:14px;top:14px;display:flex;gap:4px}.preview .pv-l i{width:7px;height:7px;border-radius:50%}
 .preview .pv-tab{position:absolute;left:12px;width:calc(24% - 12px);height:14px;border-radius:calc(var(--r1)*.6)}
@@ -94,6 +95,7 @@ const pct=v=>Math.round(v*100)+'%',px=v=>v+'px',mult=v=>(+v).toFixed(2)+'×';
 const SECTIONS={
  look:['Appearance',()=>`<div class="head">${tile(tab)}<h2>Appearance</h2><p class="lead">Colors, materials and type. Changes show up everywhere instantly.</p></div>
   <h3>Preview</h3><div class="group"><div class="preview"><div class="pv-side"></div><div class="pv-l"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div><div class="pv-tab on" style="top:30px"></div><div class="pv-tab" style="top:50px"></div><div class="pv-tab" style="top:70px"></div><div class="pv-bar"></div><div class="pv-card"></div></div></div>
+  <h3>Wallpaper</h3><div class="group"><div class="presets">${Object.keys(CX_WALLS).map(k=>`<button class="pre${(S.appearance.wallpaper||'sunrise')===k?' on':''}" data-wall="${k}" style="background:${cxWall(k,false)}" aria-label="${k} wallpaper"><span>${k[0].toUpperCase()+k.slice(1)}</span></button>`).join('')}</div></div>
   <h3>Theme</h3><div class="group"><div class="presets">${Object.entries(CX_PRESETS).map(([k,p])=>`<button class="pre${S.appearance.preset===k?' on':''}" data-preset="${k}" style="background:${p.bg}" aria-label="${k} theme"><i style="background:${p.accent}"></i><span>${k[0].toUpperCase()+k.slice(1)}</span></button>`).join('')}</div></div>
   <h3>Colors</h3><div class="group">${color('appearance.bg','Background')}${color('appearance.ink','Text')}${color('appearance.accent','Accent')}</div>
   <h3>Materials</h3><div class="group">${range('appearance.shine','Mirror shine','Highlights on surfaces and edges',0,1,.05,pct)}${range('appearance.glow','Soft glow','Light around frames, buttons and focus',0,1,.05,pct)}${range('appearance.radius','Corner roundness','',4,24,1,px)}</div>
@@ -135,8 +137,9 @@ Promise.all([fetch('settings.json').then(r=>r.json()),fetch('info.json').then(r=
 addEventListener('hashchange',()=>{tab=location.hash.slice(1)||'look';if(!SECTIONS[tab])tab='look';paintNav();window.scrollTo(0,0);paint()});
 document.addEventListener('click',e=>{
   const c=e.target.closest('[data-copy]');if(c){const txt=document.getElementById(c.dataset.copy).textContent;(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{c.textContent='Copied'},()=>{getSelection().selectAllChildren(document.getElementById(c.dataset.copy));c.textContent='Press Ctrl+C'});setTimeout(()=>c.textContent='Copy',1800);return}
-  const t=e.target.closest('[data-t],[data-preset],[data-seg],[data-unallow],[data-act]');if(!t)return;const d=t.dataset;
+  const t=e.target.closest('[data-t],[data-preset],[data-wall],[data-seg],[data-unallow],[data-act]');if(!t)return;const d=t.dataset;
   if(d.t){set(d.t,!get(d.t));cxApply(S);paint();save()}
+  if(d.wall){S.appearance.wallpaper=d.wall;cxApply(S);paint();save()}
   if(d.preset){const p=CX_PRESETS[d.preset];Object.assign(S.appearance,{preset:d.preset,bg:p.bg,ink:p.ink,accent:p.accent});cxApply(S);paint();save()}
   if(d.seg){const cur=get(d.seg);set(d.seg,typeof cur==='number'?+d.val:d.val);paint();save()}
   if(d.unallow){S.privacy.allow.splice(+d.unallow,1);paint();save()}

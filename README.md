@@ -9,7 +9,7 @@ A calm, private browser for Windows and Linux, written in Rust.
 - **Tabs on the side or on top** — a vertical sidebar or a classic tab strip, switchable any time.
 - **Colors that tell you something** — yellow: a reminder you set is due; red: the page isn't secure; green: a site sent a notification; blue: a tab opened in the background you haven't looked at.
 - **Claude can use Crowex** — turn on *Settings → AI and Claude → Claude control* and add Crowex to Claude Code or Claude Desktop (MCP, local only, key required). Claude can list and open tabs, read pages, click, type, scroll and run scripts; a purple sign with a Stop button shows while it works.
-- **macOS-style window controls**, pastel themes and 60 fps animations.
+- **Wallpapers and clear glass** — five original colorful wallpapers (or none) behind a see-through sidebar and toolbar, eight light and dark themes, macOS-style window controls and 60 fps animations.
 
 ## Install
 

@@ -24,6 +24,8 @@ pub struct Appearance {
     pub frame: u32,
     /// "side" for the tab sidebar, "top" for a classic tab strip
     pub tabs: String,
+    /// background picture behind the glass: sunrise, lagoon, blossom, meadow, dusk or none
+    pub wallpaper: String,
 }
 impl Default for Appearance {
     fn default() -> Self {
@@ -31,7 +33,7 @@ impl Default for Appearance {
             preset: "light".into(), bg: "#f2f2f7".into(), ink: "#1d1d1f".into(), accent: "#007aff".into(),
             shine: 0.15, glow: 0.0, radius: 12, font: "inter".into(), scale: 1.0, motion: 1.0,
             reduce_motion: false, favicons: true, full_url: false, compact: false, side_width: 248,
-            side_open: true, frame: 8, tabs: "side".into(),
+            side_open: true, frame: 8, tabs: "side".into(), wallpaper: "sunrise".into(),
         }
     }
 }
@@ -142,6 +144,7 @@ impl Settings {
         a.side_width = a.side_width.clamp(200, 360);
         a.frame = a.frame.clamp(4, 16);
         one_of(&mut a.tabs, &["side", "top"], "side");
+        one_of(&mut a.wallpaper, &["sunrise", "lagoon", "blossom", "meadow", "dusk", "none"], "sunrise");
         one_of(&mut self.search.engine, &["duckduckgo", "ddglite", "startpage", "brave", "google", "bing", "custom"], "duckduckgo");
         web_url(&mut self.search.custom);
         if self.search.engine == "custom" && !self.search.custom.contains("{q}") { self.search.engine = "duckduckgo".into() }

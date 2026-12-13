@@ -3,23 +3,25 @@
 <link rel="stylesheet" href="theme.css"><script src="theme.js"></script>
 <style>
 html,body{min-height:100%}
-body{background:var(--bg);overflow-x:hidden}
+body{background:var(--wallpaper) fixed;overflow-x:hidden}
 /* one centered column; every block shares its width, so edges line up */
 main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:32px 0;display:flex;flex-direction:column;justify-content:center;gap:22px;animation:rise var(--slow) var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 .now{text-align:center}
+.now i{display:block;font:600 var(--t-2) var(--disp);font-style:normal;margin-bottom:6px;opacity:.9}
+.walled .now{color:#fff;text-shadow:0 1px 14px rgba(10,20,60,.22)}.walled .now span{color:rgba(255,255,255,.88)}
 .now b{display:block;font:700 3.6rem/1 var(--disp);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .now span{display:block;margin-top:8px;color:var(--mute);font-size:1.02rem}
-#f{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid) var(--ease)}
+#f{display:flex;align-items:center;gap:12px;height:52px;padding:0 18px;border-radius:var(--r2);background:var(--clear2);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge);transition:box-shadow var(--mid) var(--ease)}
 #f:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
 #f svg{width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:1.9;stroke-linecap:round;flex:none}
 #f input{flex:1;min-width:0;height:100%;background:none;border:0;font-size:1.06rem;color:var(--ink)}
 #f input::placeholder{color:var(--faint)}
 #f .eng{font-size:.8rem;color:var(--faint);white-space:nowrap}
 /* favorites: fixed-width items, centered as a group */
-.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 6px}
+.grid{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 6px;padding:12px;border-radius:calc(var(--r3) + 6px);background:var(--clear);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge)}
 .fav{position:relative;width:84px;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0 6px;border-radius:var(--r2);color:var(--ink);text-decoration:none;transition:background var(--fast)}
-.fav:hover{background:var(--s1)}
+.fav:hover{background:var(--clear2)}
 .ico{width:52px;height:52px;border-radius:24%;display:grid;place-items:center;font:600 21px var(--disp);color:#fff;overflow:hidden;background:color-mix(in oklab,var(--c,var(--gray)) 84%,black)}
 .ico.img{background:#fff;box-shadow:var(--edge)}
 .ico img{width:28px;height:28px}
@@ -29,7 +31,7 @@ main{width:min(760px,calc(100% - 48px));min-height:100vh;margin:0 auto;padding:3
 .add .ico{background:none;color:var(--mute);box-shadow:inset 0 0 0 1.5px var(--line2)}
 /* widgets: three equal cards, same height, content on the same lines */
 .wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.w{height:200px;position:relative;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
+.w{height:200px;position:relative;box-shadow:0 8px 24px -14px rgba(20,30,70,.35)!important;display:flex;flex-direction:column;padding:16px;border-radius:var(--r3);color:var(--ink);text-decoration:none;text-align:left;background:var(--card);box-shadow:var(--edge);transition:filter var(--fast)}
 a.w:hover,button.w:hover{filter:brightness(.97)}a.w:active,button.w:active{filter:brightness(.94)}
 .w .top{display:flex;align-items:center;justify-content:space-between;height:26px;flex:none}
 .w .top b{font-weight:600}.w .top small{font-size:.74rem;font-weight:600;opacity:.75}
@@ -97,7 +99,7 @@ dialog .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="crow" viewBox="0 0 24 24"><path d="M2.6 15.2c2.6-.2 4.8-1.3 6.5-3.3C10.8 9.6 12.9 7.6 15.7 7.3c1.3-.1 2.4.2 3.2.9l2.7-.6-1.9 1.7c.3.6.4 1.3.3 2-.4 3.4-3.5 5.7-7.1 6.2l1.7 3.4h-1.6l-1.6-3.2-1.5.1 1.1 3.1H9.6l-1.3-3.2c-2.4-.3-4.4-1.2-5.7-2.5z"/></symbol><symbol id="hand" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V10M11 9.5v-5a1.5 1.5 0 0 1 3 0V10M14 9.5V6a1.5 1.5 0 0 1 3 0v7.5c0 4-2.6 7-6.3 7-2.4 0-3.9-1-5.2-3.1L4 14.6a1.5 1.5 0 0 1 2.6-1.5L8 15V11"/></symbol><symbol id="spark" viewBox="0 0 24 24"><path d="M12 3.5c.6 3.8 2.7 5.9 6.5 6.5-3.8.6-5.9 2.7-6.5 6.5-.6-3.8-2.7-5.9-6.5-6.5 3.8-.6 5.9-2.7 6.5-6.5z"/><path d="M18.5 15.5c.2 1.4 1 2.2 2.4 2.4-1.4.2-2.2 1-2.4 2.4-.2-1.4-1-2.2-2.4-2.4 1.4-.2 2.2-1 2.4-2.4z"/></symbol><symbol id="x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol></svg>
 <main>
- <div class="now" aria-live="off"><b id="tm"></b><span id="dt"></span></div>
+ <div class="now" aria-live="off"><i id="gr"></i><b id="tm"></b><span id="dt"></span></div>
  <form id="f" autocomplete="off"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 4 4"/></svg><input id="q" placeholder="Search or enter address" aria-label="Search or enter address" autofocus spellcheck="false"><span class="eng" id="eng"></span></form>
  <div class="grid" id="g"></div>
  <div class="wg" id="wg" hidden></div>
@@ -121,7 +123,7 @@ function calHtml(d){
 }
 let day=-1;
 function tickNow(){
-  const d=new Date();$('#tm').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+  const d=new Date(),h=d.getHours();$('#gr').textContent=h<5?'Good night':h<12?'Good morning':h<18?'Good afternoon':'Good evening';$('#tm').textContent=d.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
   if(d.getDate()!==day){day=d.getDate();$('#dt').textContent=d.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});const c=$('#cal');if(c)c.innerHTML=calHtml(d)}
 }
 function paintTodos(){

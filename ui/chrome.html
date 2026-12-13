@@ -4,7 +4,7 @@
 <style>
 html,body{height:100%;overflow:hidden;background:transparent}
 body{user-select:none;-webkit-user-select:none;cursor:default}
-#win{position:fixed;inset:0;background:var(--bg);overflow:hidden}
+#win{position:fixed;inset:0;background:var(--wallpaper);overflow:hidden}
 /* layout inputs, written by Rust: --side (sidebar width), --strip (top tab strip), --bar (toolbar), --m (frame gap), --panel (AI panel width) */
 :root{--side:248px;--strip:0px;--bar:52px;--m:8px;--panel:0px;--pgap:0px;--dur:240ms;--top:calc(var(--strip) + var(--bar));--left:max(var(--side),var(--m))}
 .anim #side,.anim #bar,.anim #card,.anim #pcard,.anim .bar-mid,.anim .bar-r,.anim #pbar{transition-property:width,left,right,opacity,transform;transition-duration:var(--dur);transition-timing-function:var(--ease)}
@@ -14,9 +14,9 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 [data-flag=green]{--fc:var(--green);--fci:var(--green-i)}[data-flag=blue]{--fc:var(--blue);--fci:var(--blue-i)}[data-flag=agent]{--fc:var(--purple);--fci:var(--purple-i)}
 
 /* sidebar */
-#side{position:absolute;left:0;top:0;bottom:0;width:calc(var(--side) - var(--m));display:flex;flex-direction:column;padding:0 0 var(--m);background:var(--s1);box-shadow:1px 0 0 var(--line);overflow:hidden}
+#side{position:absolute;left:var(--m);top:var(--m);bottom:var(--m);width:calc(var(--side) - 2 * var(--m));display:flex;flex-direction:column;padding:0 0 var(--m);border-radius:var(--r3);background:var(--clear);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge);overflow:hidden}
 .top #side{display:none}
-.lights{height:var(--bar);display:flex;align-items:center;gap:8px;padding:0 0 0 16px;flex:none}
+.lights{height:calc(var(--bar) - var(--m));display:flex;align-items:center;gap:8px;padding:0 0 0 16px;flex:none}
 .rail .lights{padding:0;justify-content:center;gap:5px}
 .rail .lights button{width:10px;height:10px}
 .lights button{width:12px;height:12px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
@@ -24,17 +24,17 @@ body{user-select:none;-webkit-user-select:none;cursor:default}
 .lights svg{width:8px;height:8px;stroke:rgba(0,0,0,.55);stroke-width:1.6;fill:none;stroke-linecap:round;opacity:0;transition:opacity var(--fast)}
 .lights:hover svg{opacity:1}
 body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--line)}
-.newtab{margin:0 10px 10px;height:36px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;color:var(--ink);background:var(--card);box-shadow:var(--edge);transition:background var(--fast)}
+.newtab{margin:0 10px 10px;height:36px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;gap:8px;font-weight:500;color:var(--ink);background:var(--clear2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);transition:background var(--fast)}
 .newtab:hover{background:var(--s2)}
 .rail .newtab{margin:0 auto 10px;width:38px;padding:0}
 .rail .newtab span,.rail .t-title,.rail .t-x,.rail .foot-lbl{display:none}
 #tabs{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 10px;scrollbar-width:none}
 #tabs::-webkit-scrollbar{display:none}
 .rail #tabs{padding:0}
-.tab{position:relative;display:flex;align-items:center;gap:9px;height:36px;padding:0 6px 0 12px;border-radius:var(--r1);margin-bottom:3px;color:var(--mute);transition:background var(--fast),color var(--fast)}
+.tab{position:relative;display:flex;align-items:center;gap:9px;height:36px;padding:0 6px 0 12px;border-radius:var(--r1);margin-bottom:3px;color:var(--ink);transition:background var(--fast),color var(--fast)}
 .rail .tab{width:40px;height:40px;padding:0;margin:0 auto 4px;justify-content:center}
-.tab:hover{background:var(--s2);color:var(--ink)}
-.tab.on{background:var(--card);color:var(--ink);box-shadow:var(--edge)}
+.tab:hover{background:color-mix(in oklab,var(--card) 45%,transparent);color:var(--ink)}
+.tab.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(20,30,70,.12)}
 /* signal marker: a bar on the tab's leading edge (left in the sidebar, top in the strip) */
 .tab::before{content:"";position:absolute;left:3px;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--fc,transparent)}
 .tab[data-flag]:not(.on){background:color-mix(in oklab,var(--fc) 14%,transparent);color:var(--ink)}
@@ -50,14 +50,14 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .t-x{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;opacity:0;transition:opacity var(--fast),background var(--fast)}
 .tab:hover .t-x,.tab.on .t-x{opacity:.6}.t-x:hover{opacity:1!important;background:var(--s3)}
 .t-x svg{width:13px;height:13px}
-.foot{display:flex;align-items:center;gap:6px;padding:8px 10px 0;flex:none;box-shadow:0 -1px 0 var(--line)}
+.foot{display:flex;align-items:center;gap:6px;padding:8px 10px 0;flex:none}
 .rail .foot{flex-direction:column;padding:8px 0 0}
-.fbtn{height:34px;min-width:34px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;color:var(--mute);transition:background var(--fast),color var(--fast)}
-.fbtn:hover{background:var(--s2);color:var(--ink)}
+.fbtn{height:34px;min-width:34px;border-radius:var(--r1);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;color:var(--ink);transition:background var(--fast),color var(--fast)}
+.fbtn:hover{background:var(--clear2);color:var(--ink)}
 .foot .grow{flex:1}.rail .foot .grow{display:none}
 
 /* classic tab strip */
-#strip{position:absolute;left:0;right:0;top:0;height:var(--strip);display:none;align-items:center;gap:6px;padding:0 var(--m) 0 0;background:var(--s1);box-shadow:0 1px 0 var(--line)}
+#strip{position:absolute;left:0;right:0;top:0;height:var(--strip);display:none;align-items:center;gap:6px;padding:0 var(--m) 0 0;background:var(--clear);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:inset 0 -1px 0 rgba(255,255,255,.45)}
 .top #strip{display:flex}
 #strip .lights{height:100%;padding:0 10px 0 16px}
 #strip #tabs{flex:0 1 auto;min-width:0;display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:0;height:100%;align-items:center}
@@ -71,15 +71,15 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 #bar{position:absolute;top:var(--strip);left:var(--side);right:0;height:var(--bar);display:flex;align-items:center;gap:6px;padding:0 var(--m) 0 0}
 .top #bar{left:0;padding-left:var(--m)}
 .bar-l,.bar-r{display:flex;align-items:center;gap:2px;flex:none}
-.ib{width:32px;height:32px;border-radius:var(--r1);display:grid;place-items:center;color:var(--mute);transition:background var(--fast),color var(--fast)}
-.ib:hover{background:var(--s2);color:var(--ink)}.ib:active{background:var(--s3)}
+.ib{width:32px;height:32px;border-radius:var(--r1);display:grid;place-items:center;color:var(--ink);transition:background var(--fast),color var(--fast)}
+.ib:hover{background:var(--clear2);color:var(--ink)}.ib:active{background:var(--s3)}
 .ib.on{color:var(--acc-ink);background:var(--acc)}
 #bell.set{color:var(--yellow-i);background:color-mix(in oklab,var(--yellow) 22%,transparent)}
 #gear{display:none}.top #gear{display:grid}
 .bar-mid{position:absolute;left:50%;transform:translateX(-50%);width:min(640px,calc(100% - 330px));transition:width var(--mid) var(--ease)}
 .agent .bar-mid{width:min(560px,calc(100% - 600px))}
 .bar-mid{top:calc((var(--bar) - 36px)/2);height:36px}
-.pill{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);transition:box-shadow var(--mid),opacity var(--mid) var(--ease),transform var(--mid) var(--ease)}
+.pill{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:0 6px 0 12px;border-radius:var(--r2);background:var(--clear2);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge);transition:box-shadow var(--mid),opacity var(--mid) var(--ease),transform var(--mid) var(--ease)}
 .pill[data-flag]{box-shadow:0 0 0 1.5px var(--fc)}
 .pill:focus-within{box-shadow:0 0 0 1.5px var(--acc),0 0 0 4px var(--acc-soft)}
 .pill input{flex:1;min-width:0;height:100%;background:none;border:0;text-align:center;font-size:.93rem;color:var(--ink)}
@@ -116,7 +116,7 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .agent #agent{display:flex}
 
 /* frames around the native page views; the top edge carries the tab's signal color */
-#card,#pcard{position:absolute;top:var(--top);bottom:var(--m);border-radius:var(--r2);background:var(--card);box-shadow:var(--edge);pointer-events:none;transition:box-shadow var(--mid)}
+#card,#pcard{position:absolute;top:var(--top);bottom:var(--m);border-radius:var(--r2);background:var(--card);box-shadow:0 0 0 1px rgba(255,255,255,.35),0 10px 30px -16px rgba(20,30,70,.4);pointer-events:none;transition:box-shadow var(--mid)}
 #card{left:var(--left);right:calc(var(--m) + var(--panel) + var(--pgap))}
 #card[data-flag]{box-shadow:0 0 0 1.5px var(--fc),0 -4px 0 0 var(--fc)}
 #pcard{right:var(--m);width:var(--panel);opacity:0}
@@ -136,11 +136,11 @@ body.blur .lights button{background:var(--s3);box-shadow:inset 0 0 0 1px var(--l
 .max .rz{display:none}
 
 /* setup, install and uninstall: a plain card */
-#stage{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:var(--bg)}
+#stage{position:absolute;inset:0;z-index:40;display:none;place-items:center;background:var(--wallpaper)}
 .staged #stage{display:grid}
 .staged #side,.staged #strip,.staged #bar,.staged #card,.staged #pcard,.staged #pbar{visibility:hidden}
 #stage .lights{position:absolute;left:0;top:0;height:var(--bar);padding-left:20px}
-.sbox{width:min(460px,calc(100% - 40px));max-height:calc(100% - 80px);overflow-y:auto;scrollbar-width:none;text-align:center;padding:30px 28px 22px;border-radius:var(--r3);background:var(--card);box-shadow:var(--edge);animation:rise var(--slow) var(--ease) both}
+.sbox{width:min(460px,calc(100% - 40px));max-height:calc(100% - 80px);overflow-y:auto;scrollbar-width:none;text-align:center;padding:30px 28px 22px;border-radius:calc(var(--r3) + 6px);background:var(--clear2);-webkit-backdrop-filter:var(--frost);backdrop-filter:var(--frost);box-shadow:var(--clear-edge);animation:rise var(--slow) var(--ease) both}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .crow{width:64px;height:64px;margin:0 auto 16px;border-radius:22%;display:grid;place-items:center;color:var(--acc-ink);background:var(--acc);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--acc),black 8%)}
 .crow svg{width:38px;height:38px;fill:currentColor;stroke:none}
